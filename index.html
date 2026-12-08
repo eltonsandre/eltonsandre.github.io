@@ -1,79 +1,313 @@
 <style>
-    :root {
-        --cardWidth: 384px;
-        --cardHeight: 319px;
-        --cardMargin: 16px;
+  :root {
+    color-scheme: dark;
+    --jb-bg: #1e1f22;
+    --jb-surface: #2b2d30;
+    --jb-surface-raised: #393b40;
+    --jb-border: #43454a;
+    --jb-text: #dfe1e5;
+    --jb-muted: #9da0a8;
+    --jb-accent: #6b9eff;
+    --jb-accent-hover: #8ab4ff;
+  }
+
+  body {
+    background: var(--jb-bg);
+    color: var(--jb-text);
+  }
+
+  .page-shell {
+    width: min(100% - 32px, 1240px);
+    margin: 0 auto;
+    padding: 36px 0 56px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(28px, 5vw, 52px);
+    border: 1px solid var(--jb-border);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #30343b 0%, #25272b 58%, #202226 100%);
+    margin-bottom: 32px;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    right: -70px;
+    top: -110px;
+    border-radius: 50%;
+    background: rgba(107, 158, 255, .10);
+    filter: blur(4px);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    margin: 0 0 12px;
+    color: var(--jb-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    margin: 0;
+    color: #f4f5f7;
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+
+  .hero-copy {
+    max-width: 660px;
+    margin: 16px 0 24px;
+    color: #b8bbc2;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .vendor-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border: 1px solid rgba(107, 158, 255, .45);
+    border-radius: 9px;
+    background: rgba(107, 158, 255, .12);
+    color: #a9c7ff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .18s ease, border-color .18s ease;
+  }
+
+  .vendor-link:hover {
+    background: rgba(107, 158, 255, .2);
+    border-color: var(--jb-accent);
+    color: #d4e2ff;
+    text-decoration: none;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 2px 18px;
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    color: #f0f1f3;
+    font-size: 23px;
+    letter-spacing: -.02em;
+  }
+
+  .section-heading p {
+    margin: 5px 0 0;
+    color: var(--jb-muted);
+    font-size: 13px;
+  }
+
+  .plugin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .plugin-card {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--jb-border);
+    border-radius: 13px;
+    background: var(--jb-surface);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .14);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+
+  .plugin-card:hover {
+    transform: translateY(-3px);
+    border-color: #5b6f91;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .24);
+  }
+
+  .plugin-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 22px;
+    margin-bottom: 12px;
+  }
+
+  .plugin-badges img {
+    display: block;
+    height: 20px;
+  }
+
+  .plugin-embed {
+    display: block;
+    width: 100%;
+    height: 319px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .page-footer {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--jb-border);
+    color: var(--jb-muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .page-footer a {
+    color: var(--jb-accent);
+    text-decoration: none;
+  }
+
+  .page-footer a:hover {
+    color: var(--jb-accent-hover);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 980px) {
+    .plugin-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .page-shell {
+      width: min(100% - 24px, 1240px);
+      padding-top: 18px;
     }
 
-    .main-section {
-        display: flex;
-        justify-content: flex-start;
-        flex-wrap: wrap;
+    .plugin-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
     }
 
-    .card {
-        width: var(--cardWidth);
-        height: var(--cardHeight);
-        margin: var(--cardMargin);
-        box-sizing: border-box;
+    .hero {
+      padding: 28px 22px;
+      border-radius: 14px;
     }
 
-    iframe{
-        border:0;
-        width: var(--cardWidth);
-        height: var(--cardHeight);
+    .section-heading {
+      align-items: start;
+      flex-direction: column;
     }
-
+  }
 </style>
 
-<section class="main-section">
-    <div class="card">
-        <img src="https://img.shields.io/jetbrains/plugin/v/18622" alt="Version">
-        <img src="https://img.shields.io/jetbrains/plugin/d/18622" alt="Downloads">
-        <img src="https://img.shields.io/jetbrains/plugin/r/rating/18622" alt="Rating">
-        <iframe src="https://plugins.jetbrains.com/embeddable/card/18622"></iframe>
+<main class="page-shell">
+  <header class="hero">
+    <p class="eyebrow">JetBrains Marketplace · Plugin Development</p>
+    <h1>Plugins for IntelliJ IDEA</h1>
+    <p class="hero-copy">
+      Extensions and developer tools built for the JetBrains ecosystem.
+      Explore my plugins and discover tools designed to improve your development workflow.
+    </p>
+    <div class="hero-actions">
+      <a class="vendor-link"
+         href="https://plugins.jetbrains.com/vendor/Elton%20Sandr%C3%A9"
+         target="_blank" rel="noopener noreferrer">
+        Explore my JetBrains vendor profile <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <section aria-labelledby="plugins-heading">
+    <div class="section-heading">
+      <div>
+        <h2 id="plugins-heading">My plugins</h2>
+        <p>Official plugin cards, with live Marketplace information.</p>
+      </div>
     </div>
 
-    <div class="card">
-        <img src="https://img.shields.io/jetbrains/plugin/v/22284" alt="Version">
-        <img src="https://img.shields.io/jetbrains/plugin/d/22284" alt="Downloads">
-        <img src="https://img.shields.io/jetbrains/plugin/r/rating/22284" alt="Rating">
-        <iframe src="https://plugins.jetbrains.com/embeddable/card/22284"></iframe>
-    </div>
+    <div class="plugin-grid">
+      <article class="plugin-card" aria-label="JetBrains plugin 18622">
+        <div class="plugin-badges">
+          <img src="https://img.shields.io/jetbrains/plugin/v/18622?style=flat-square" alt="Plugin version">
+          <img src="https://img.shields.io/jetbrains/plugin/d/18622?style=flat-square" alt="Total downloads">
+          <img src="https://img.shields.io/jetbrains/plugin/r/rating/18622?style=flat-square" alt="Plugin rating">
+        </div>
+        <iframe class="plugin-embed" src="https://plugins.jetbrains.com/embeddable/card/18622" title="JetBrains plugin 18622" loading="lazy"></iframe>
+      </article>
 
-    <div class="card">
-        <img src="https://img.shields.io/jetbrains/plugin/v/23999" alt="Version">
-        <img src="https://img.shields.io/jetbrains/plugin/d/23999" alt="Downloads">
-        <img src="https://img.shields.io/jetbrains/plugin/r/rating/23999" alt="Rating">
-        <iframe src="https://plugins.jetbrains.com/embeddable/card/23999"></iframe>
-    </div>
+      <article class="plugin-card" aria-label="JetBrains plugin 22284">
+        <div class="plugin-badges">
+          <img src="https://img.shields.io/jetbrains/plugin/v/22284?style=flat-square" alt="Plugin version">
+          <img src="https://img.shields.io/jetbrains/plugin/d/22284?style=flat-square" alt="Total downloads">
+          <img src="https://img.shields.io/jetbrains/plugin/r/rating/22284?style=flat-square" alt="Plugin rating">
+        </div>
+        <iframe class="plugin-embed" src="https://plugins.jetbrains.com/embeddable/card/22284" title="JetBrains plugin 22284" loading="lazy"></iframe>
+      </article>
 
-    <div class="card">
-        <img src="https://img.shields.io/jetbrains/plugin/v/19360" alt="Version">
-        <img src="https://img.shields.io/jetbrains/plugin/d/19360" alt="Downloads">
-        <img src="https://img.shields.io/jetbrains/plugin/r/rating/19360" alt="Rating">
-        <iframe src="https://plugins.jetbrains.com/embeddable/card/19360"></iframe>
-    </div>
+      <article class="plugin-card" aria-label="JetBrains plugin 23999">
+        <div class="plugin-badges">
+          <img src="https://img.shields.io/jetbrains/plugin/v/23999?style=flat-square" alt="Plugin version">
+          <img src="https://img.shields.io/jetbrains/plugin/d/23999?style=flat-square" alt="Total downloads">
+          <img src="https://img.shields.io/jetbrains/plugin/r/rating/23999?style=flat-square" alt="Plugin rating">
+        </div>
+        <iframe class="plugin-embed" src="https://plugins.jetbrains.com/embeddable/card/23999" title="JetBrains plugin 23999" loading="lazy"></iframe>
+      </article>
 
-    <div class="card">
-        <img src="https://img.shields.io/jetbrains/plugin/v/23564" alt="Version">
-        <img src="https://img.shields.io/jetbrains/plugin/d/23564" alt="Downloads">
-        <img src="https://img.shields.io/jetbrains/plugin/r/rating/23564" alt="Rating">
-        <iframe src="https://plugins.jetbrains.com/embeddable/card/23564"></iframe>
-    </div>
+      <article class="plugin-card" aria-label="JetBrains plugin 19360">
+        <div class="plugin-badges">
+          <img src="https://img.shields.io/jetbrains/plugin/v/19360?style=flat-square" alt="Plugin version">
+          <img src="https://img.shields.io/jetbrains/plugin/d/19360?style=flat-square" alt="Total downloads">
+          <img src="https://img.shields.io/jetbrains/plugin/r/rating/19360?style=flat-square" alt="Plugin rating">
+        </div>
+        <iframe class="plugin-embed" src="https://plugins.jetbrains.com/embeddable/card/19360" title="JetBrains plugin 19360" loading="lazy"></iframe>
+      </article>
 
-    <div class="card">
-        <img src="https://img.shields.io/jetbrains/plugin/v/19027" alt="Version">
-        <img src="https://img.shields.io/jetbrains/plugin/d/19027" alt="Downloads">
-        <img src="https://img.shields.io/jetbrains/plugin/r/rating/19027" alt="Rating">
-        <iframe src="https://plugins.jetbrains.com/embeddable/card/19027"></iframe>
-    </div>
+      <article class="plugin-card" aria-label="JetBrains plugin 23564">
+        <div class="plugin-badges">
+          <img src="https://img.shields.io/jetbrains/plugin/v/23564?style=flat-square" alt="Plugin version">
+          <img src="https://img.shields.io/jetbrains/plugin/d/23564?style=flat-square" alt="Total downloads">
+          <img src="https://img.shields.io/jetbrains/plugin/r/rating/23564?style=flat-square" alt="Plugin rating">
+        </div>
+        <iframe class="plugin-embed" src="https://plugins.jetbrains.com/embeddable/card/23564" title="JetBrains plugin 23564" loading="lazy"></iframe>
+      </article>
 
-    <div class="card">
-        <img src="https://img.shields.io/jetbrains/plugin/v/23687" alt="Version">
-        <img src="https://img.shields.io/jetbrains/plugin/d/23687" alt="Downloads">
-        <img src="https://img.shields.io/jetbrains/plugin/r/rating/23687" alt="Rating">
-        <iframe src="https://plugins.jetbrains.com/embeddable/card/23687"></iframe>
-    </div>
+      <article class="plugin-card" aria-label="JetBrains plugin 19027">
+        <div class="plugin-badges">
+          <img src="https://img.shields.io/jetbrains/plugin/v/19027?style=flat-square" alt="Plugin version">
+          <img src="https://img.shields.io/jetbrains/plugin/d/19027?style=flat-square" alt="Total downloads">
+          <img src="https://img.shields.io/jetbrains/plugin/r/rating/19027?style=flat-square" alt="Plugin rating">
+        </div>
+        <iframe class="plugin-embed" src="https://plugins.jetbrains.com/embeddable/card/19027" title="JetBrains plugin 19027" loading="lazy"></iframe>
+      </article>
 
-</section>
+      <article class="plugin-card" aria-label="JetBrains plugin 23687">
+        <div class="plugin-badges">
+          <img src="https://img.shields.io/jetbrains/plugin/v/23687?style=flat-square" alt="Plugin version">
+          <img src="https://img.shields.io/jetbrains/plugin/d/23687?style=flat-square" alt="Total downloads">
+          <img src="https://img.shields.io/jetbrains/plugin/r/rating/23687?style=flat-square" alt="Plugin rating">
+        </div>
+        <iframe class="plugin-embed" src="https://plugins.jetbrains.com/embeddable/card/23687" title="JetBrains plugin 23687" loading="lazy"></iframe>
+      </article>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    Built by Elton S. André ·
+    <a href="https://plugins.jetbrains.com/vendor/Elton%20Sandr%C3%A9" target="_blank" rel="noopener noreferrer">JetBrains Marketplace vendor profile</a>
+  </footer>
+</main>
