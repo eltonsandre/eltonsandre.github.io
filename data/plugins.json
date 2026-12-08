@@ -1,0 +1,92 @@
+[
+  {
+    "id": 18622,
+    "name": "Spring Boot Helper",
+    "description": "Assistência ao desenvolvimento Spring: navegação, inspeções e autocompletar para configurações e metadados.",
+    "url": "https://plugins.jetbrains.com/plugin/18622",
+    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=18622",
+    "version": null,
+    "downloads": null,
+    "rating": null
+  },
+  {
+    "id": 22284,
+    "name": "Kafka Client",
+    "description": "Gerencie clusters e tópicos Kafka, publique e consuma mensagens e integre Schema Registry com JSON, Avro e Protobuf.",
+    "url": "https://plugins.jetbrains.com/plugin/22284",
+    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=22284",
+    "version": null,
+    "downloads": null,
+    "rating": null
+  },
+  {
+    "id": 23999,
+    "name": "MongoDB",
+    "description": "Ferramentas para trabalhar com bancos MongoDB diretamente na IDE.",
+    "url": "https://plugins.jetbrains.com/plugin/23999",
+    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=23999",
+    "version": null,
+    "downloads": null,
+    "rating": null
+  },
+  {
+    "id": 19360,
+    "name": "Redis Client",
+    "description": "Cliente Redis para IntelliJ com conexões Standalone, Sentinel, Cluster e SSH, além de navegação e operações em chaves.",
+    "url": "https://plugins.jetbrains.com/plugin/19360",
+    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=19360",
+    "version": null,
+    "downloads": null,
+    "rating": null
+  },
+  {
+    "id": 23564,
+    "name": "Spring Initializr Helper",
+    "description": "Crie projetos Spring Boot e Spring Cloud a partir do assistente Spring Initializr diretamente na IDE.",
+    "url": "https://plugins.jetbrains.com/plugin/23564",
+    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=23564",
+    "version": null,
+    "downloads": null,
+    "rating": null
+  },
+  {
+    "id": 19027,
+    "name": "Quarkus Assistant",
+    "description": "Adicione projetos Quarkus ao IntelliJ com o assistente de criação baseado no Quarkus Initializr.",
+    "url": "https://plugins.jetbrains.com/plugin/19027",
+    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=19027",
+    "version": null,
+    "downloads": null,
+    "rating": null
+  },
+  {
+    "id": 23687,
+    "name": "Micronaut Launch",
+    "description": "Crie projetos Micronaut pela interface do IntelliJ, escolhendo linguagem, build tool, versão Java e recursos.",
+    "url": "https://plugins.jetbrains.com/plugin/23687",
+    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=23687",
+    "version": null,
+    "downloads": null,
+    "rating": null
+  },
+  {
+    "id": 26970,
+    "name": "Vaden Starter",
+    "description": "Assistente para iniciar projetos com Vaden diretamente no IntelliJ IDEA.",
+    "url": "https://plugins.jetbrains.com/plugin/26970-vaden-starter",
+    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=26970",
+    "version": null,
+    "downloads": null,
+    "rating": null
+  },
+  {
+    "id": 24568,
+    "name": "Camunda Starter",
+    "description": "Crie projetos Camunda por meio de um assistente visual, configurando linguagem, build e módulos.",
+    "url": "https://plugins.jetbrains.com/plugin/24568-camunda-starter",
+    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=24568",
+    "version": null,
+    "downloads": null,
+    "rating": null
+  }
+]
