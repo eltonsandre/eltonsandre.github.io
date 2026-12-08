@@ -22,6 +22,7 @@
   };
 
   const safeUrl = (value, fallbackUrl) => {
+    if (typeof value === "string" && value.startsWith("./assets/plugin-icons/")) return value;
     try {
       const url = new URL(value || fallbackUrl);
       return url.protocol === "https:" ? url.href : fallbackUrl;
