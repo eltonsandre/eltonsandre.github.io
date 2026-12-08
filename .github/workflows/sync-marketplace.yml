@@ -18,9 +18,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
       - name: Update plugin metadata
         run: node scripts/update-marketplace.js
-      - name: Commit updated metadata
+      - name: Download original plugin icons
+        run: python scripts/download-plugin-icons.py
+      - name: Commit updated metadata and icons
         run: |
           if git diff --quiet -- data/plugins.json; then
             echo "No Marketplace changes."
@@ -28,6 +34,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/plugins.json
+          git add data/plugins.json assets/plugin-icons/
           git commit -m "chore: sync JetBrains Marketplace metadata"
           git push
