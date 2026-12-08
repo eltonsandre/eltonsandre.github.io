@@ -65,7 +65,11 @@
       icon.src = safeUrl(plugin.icon, `https://plugins.jetbrains.com/api/icon?pluginId=${id}`);
       icon.alt = "";
       icon.loading = "lazy";
-      icon.onerror = () => { icon.hidden = true; };
+      icon.onerror = () => {
+        const fallbackIcon = text("div", "plugin-icon-fallback", name.split(/\\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase());
+        fallbackIcon.setAttribute("aria-hidden", "true");
+        icon.replaceWith(fallbackIcon);
+      };
       top.append(icon);
 
       const heading = document.createElement("div");
