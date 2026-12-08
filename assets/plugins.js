@@ -66,7 +66,7 @@
       icon.alt = "";
       icon.loading = "lazy";
       icon.onerror = () => {
-        const fallbackIcon = text("div", "plugin-icon-fallback", name.split(/\\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase());
+        const fallbackIcon = text("div", "plugin-icon-fallback", name.split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase());
         fallbackIcon.setAttribute("aria-hidden", "true");
         icon.replaceWith(fallbackIcon);
       };
