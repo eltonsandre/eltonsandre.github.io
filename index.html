@@ -165,6 +165,7 @@
   .plugin-description { min-height:66px; margin:0 0 18px; color:#b7bbc4; font-size:13px; line-height:1.6; }
   .plugin-badges { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:auto; padding-top:14px; border-top:1px solid rgba(255,255,255,.07); }
   .plugin-badges img { display:block; height:20px; }
+  .plugin-badge-value { display:inline-flex; align-items:center; min-height:20px; padding:2px 7px; border-radius:4px; background:#3b3e45; color:#c8cbd2; font-size:11px; line-height:1.2; }
   .plugin-open { display:inline-flex; align-items:center; gap:7px; margin-top:16px; color:#9fc0ff; font-size:13px; font-weight:650; text-decoration:none; }
   .plugin-open:hover { color:#d3e2ff; text-decoration:none; }
   @media (prefers-reduced-motion: reduce) { .plugin-card { transition:none; } .plugin-card:hover { transform:none; } }
@@ -228,7 +229,7 @@
     </p>
     <div class="hero-actions">
       <a class="vendor-link"
-         href="https://plugins.jetbrains.com/vendor/Elton%20Sandr%C3%A9"
+         href="https://plugins.jetbrains.com/vendor/eltonsandre"
          target="_blank" rel="noopener noreferrer">
         Explore my JetBrains vendor profile <span aria-hidden="true">↗</span>
       </a>
@@ -239,164 +240,11 @@
     <div class="section-heading">
       <div>
         <h2 id="plugins-heading">My plugins</h2>
-        <p>Explore my tools for the JetBrains ecosystem. Version, downloads and ratings are updated through Marketplace badges.</p>
+        <p>Explore my tools for the JetBrains ecosystem. Plugin information is synchronized automatically with JetBrains Marketplace.</p>
       </div>
     </div>
 
-    <div class="plugin-grid">
-      <article class="plugin-card">
-        <div class="plugin-card-top">
-          <img class="plugin-icon-image" src="https://plugins.jetbrains.com/api/icon?pluginId=18622" alt="" loading="lazy" onerror="this.style.display='none'">
-          <div>
-            <h3>Spring Boot Helper</h3>
-            <div class="plugin-id">JETBRAINS MARKETPLACE · 18622</div>
-          </div>
-        </div>
-        <p class="plugin-description">Assistência ao desenvolvimento Spring: navegação, inspeções e autocompletar para configurações e metadados.</p>
-        <div class="plugin-badges" aria-label="Informações do plugin">
-          <img src="https://img.shields.io/jetbrains/plugin/v/18622?style=flat-square&label=vers%C3%A3o" alt="Versão">
-          <img src="https://img.shields.io/jetbrains/plugin/d/18622?style=flat-square&label=downloads" alt="Downloads">
-          <img src="https://img.shields.io/jetbrains/plugin/r/rating/18622?style=flat-square&label=avalia%C3%A7%C3%A3o" alt="Avaliação">
-        </div>
-        <a class="plugin-open" href="https://plugins.jetbrains.com/plugin/18622" target="_blank" rel="noopener noreferrer">Ver na JetBrains Marketplace <span aria-hidden="true">↗</span></a>
-      </article>
-
-      <article class="plugin-card">
-        <div class="plugin-card-top">
-          <img class="plugin-icon-image" src="https://plugins.jetbrains.com/api/icon?pluginId=22284" alt="" loading="lazy" onerror="this.style.display='none'">
-          <div>
-            <h3>Kafka Client</h3>
-            <div class="plugin-id">JETBRAINS MARKETPLACE · 22284</div>
-          </div>
-        </div>
-        <p class="plugin-description">Gerencie clusters e tópicos Kafka, publique e consuma mensagens e integre Schema Registry com JSON, Avro e Protobuf.</p>
-        <div class="plugin-badges" aria-label="Informações do plugin">
-          <img src="https://img.shields.io/jetbrains/plugin/v/22284?style=flat-square&label=vers%C3%A3o" alt="Versão">
-          <img src="https://img.shields.io/jetbrains/plugin/d/22284?style=flat-square&label=downloads" alt="Downloads">
-          <img src="https://img.shields.io/jetbrains/plugin/r/rating/22284?style=flat-square&label=avalia%C3%A7%C3%A3o" alt="Avaliação">
-        </div>
-        <a class="plugin-open" href="https://plugins.jetbrains.com/plugin/22284" target="_blank" rel="noopener noreferrer">Ver na JetBrains Marketplace <span aria-hidden="true">↗</span></a>
-      </article>
-
-      <article class="plugin-card">
-        <div class="plugin-card-top">
-          <img class="plugin-icon-image" src="https://plugins.jetbrains.com/api/icon?pluginId=23999" alt="" loading="lazy" onerror="this.style.display='none'">
-          <div>
-            <h3>MongoDB</h3>
-            <div class="plugin-id">JETBRAINS MARKETPLACE · 23999</div>
-          </div>
-        </div>
-        <p class="plugin-description">Ferramentas para trabalhar com bancos MongoDB diretamente na IDE.</p>
-        <div class="plugin-badges" aria-label="Informações do plugin">
-          <img src="https://img.shields.io/jetbrains/plugin/v/23999?style=flat-square&label=vers%C3%A3o" alt="Versão">
-          <img src="https://img.shields.io/jetbrains/plugin/d/23999?style=flat-square&label=downloads" alt="Downloads">
-          <img src="https://img.shields.io/jetbrains/plugin/r/rating/23999?style=flat-square&label=avalia%C3%A7%C3%A3o" alt="Avaliação">
-        </div>
-        <a class="plugin-open" href="https://plugins.jetbrains.com/plugin/23999" target="_blank" rel="noopener noreferrer">Ver na JetBrains Marketplace <span aria-hidden="true">↗</span></a>
-      </article>
-
-      <article class="plugin-card">
-        <div class="plugin-card-top">
-          <img class="plugin-icon-image" src="https://plugins.jetbrains.com/api/icon?pluginId=19360" alt="" loading="lazy" onerror="this.style.display='none'">
-          <div>
-            <h3>Redis Client</h3>
-            <div class="plugin-id">JETBRAINS MARKETPLACE · 19360</div>
-          </div>
-        </div>
-        <p class="plugin-description">Cliente Redis para IntelliJ com conexões Standalone, Sentinel, Cluster e SSH, além de navegação e operações em chaves.</p>
-        <div class="plugin-badges" aria-label="Informações do plugin">
-          <img src="https://img.shields.io/jetbrains/plugin/v/19360?style=flat-square&label=vers%C3%A3o" alt="Versão">
-          <img src="https://img.shields.io/jetbrains/plugin/d/19360?style=flat-square&label=downloads" alt="Downloads">
-          <img src="https://img.shields.io/jetbrains/plugin/r/rating/19360?style=flat-square&label=avalia%C3%A7%C3%A3o" alt="Avaliação">
-        </div>
-        <a class="plugin-open" href="https://plugins.jetbrains.com/plugin/19360" target="_blank" rel="noopener noreferrer">Ver na JetBrains Marketplace <span aria-hidden="true">↗</span></a>
-      </article>
-
-      <article class="plugin-card">
-        <div class="plugin-card-top">
-          <img class="plugin-icon-image" src="https://plugins.jetbrains.com/api/icon?pluginId=23564" alt="" loading="lazy" onerror="this.style.display='none'">
-          <div>
-            <h3>Spring Initializr Helper</h3>
-            <div class="plugin-id">JETBRAINS MARKETPLACE · 23564</div>
-          </div>
-        </div>
-        <p class="plugin-description">Crie projetos Spring Boot e Spring Cloud a partir do assistente Spring Initializr diretamente na IDE.</p>
-        <div class="plugin-badges" aria-label="Informações do plugin">
-          <img src="https://img.shields.io/jetbrains/plugin/v/23564?style=flat-square&label=vers%C3%A3o" alt="Versão">
-          <img src="https://img.shields.io/jetbrains/plugin/d/23564?style=flat-square&label=downloads" alt="Downloads">
-          <img src="https://img.shields.io/jetbrains/plugin/r/rating/23564?style=flat-square&label=avalia%C3%A7%C3%A3o" alt="Avaliação">
-        </div>
-        <a class="plugin-open" href="https://plugins.jetbrains.com/plugin/23564" target="_blank" rel="noopener noreferrer">Ver na JetBrains Marketplace <span aria-hidden="true">↗</span></a>
-      </article>
-
-      <article class="plugin-card">
-        <div class="plugin-card-top">
-          <img class="plugin-icon-image" src="https://plugins.jetbrains.com/api/icon?pluginId=19027" alt="" loading="lazy" onerror="this.style.display='none'">
-          <div>
-            <h3>Quarkus Assistant</h3>
-            <div class="plugin-id">JETBRAINS MARKETPLACE · 19027</div>
-          </div>
-        </div>
-        <p class="plugin-description">Adicione projetos Quarkus ao IntelliJ com o assistente de criação baseado no Quarkus Initializr.</p>
-        <div class="plugin-badges" aria-label="Informações do plugin">
-          <img src="https://img.shields.io/jetbrains/plugin/v/19027?style=flat-square&label=vers%C3%A3o" alt="Versão">
-          <img src="https://img.shields.io/jetbrains/plugin/d/19027?style=flat-square&label=downloads" alt="Downloads">
-          <img src="https://img.shields.io/jetbrains/plugin/r/rating/19027?style=flat-square&label=avalia%C3%A7%C3%A3o" alt="Avaliação">
-        </div>
-        <a class="plugin-open" href="https://plugins.jetbrains.com/plugin/19027" target="_blank" rel="noopener noreferrer">Ver na JetBrains Marketplace <span aria-hidden="true">↗</span></a>
-      </article>
-
-      <article class="plugin-card">
-        <div class="plugin-card-top">
-          <img class="plugin-icon-image" src="https://plugins.jetbrains.com/api/icon?pluginId=23687" alt="" loading="lazy" onerror="this.style.display='none'">
-          <div>
-            <h3>Micronaut Launch</h3>
-            <div class="plugin-id">JETBRAINS MARKETPLACE · 23687</div>
-          </div>
-        </div>
-        <p class="plugin-description">Crie projetos Micronaut pela interface do IntelliJ, escolhendo linguagem, build tool, versão Java e recursos.</p>
-        <div class="plugin-badges" aria-label="Informações do plugin">
-          <img src="https://img.shields.io/jetbrains/plugin/v/23687?style=flat-square&label=vers%C3%A3o" alt="Versão">
-          <img src="https://img.shields.io/jetbrains/plugin/d/23687?style=flat-square&label=downloads" alt="Downloads">
-          <img src="https://img.shields.io/jetbrains/plugin/r/rating/23687?style=flat-square&label=avalia%C3%A7%C3%A3o" alt="Avaliação">
-        </div>
-        <a class="plugin-open" href="https://plugins.jetbrains.com/plugin/23687" target="_blank" rel="noopener noreferrer">Ver na JetBrains Marketplace <span aria-hidden="true">↗</span></a>
-      </article>
-
-      <article class="plugin-card">
-        <div class="plugin-card-top">
-          <img class="plugin-icon-image" src="https://plugins.jetbrains.com/api/icon?pluginId=26970" alt="" loading="lazy" onerror="this.style.display='none'">
-          <div>
-            <h3>Vaden Starter</h3>
-            <div class="plugin-id">JETBRAINS MARKETPLACE · 26970</div>
-          </div>
-        </div>
-        <p class="plugin-description">Assistente para iniciar projetos com Vaden diretamente no IntelliJ IDEA.</p>
-        <div class="plugin-badges" aria-label="Informações do plugin">
-          <img src="https://img.shields.io/jetbrains/plugin/v/26970?style=flat-square&label=vers%C3%A3o" alt="Versão">
-          <img src="https://img.shields.io/jetbrains/plugin/d/26970?style=flat-square&label=downloads" alt="Downloads">
-          <img src="https://img.shields.io/jetbrains/plugin/r/rating/26970?style=flat-square&label=avalia%C3%A7%C3%A3o" alt="Avaliação">
-        </div>
-        <a class="plugin-open" href="https://plugins.jetbrains.com/plugin/26970-vaden-starter" target="_blank" rel="noopener noreferrer">Ver na JetBrains Marketplace <span aria-hidden="true">↗</span></a>
-      </article>
-
-      <article class="plugin-card">
-        <div class="plugin-card-top">
-          <img class="plugin-icon-image" src="https://plugins.jetbrains.com/api/icon?pluginId=24568" alt="" loading="lazy" onerror="this.style.display='none'">
-          <div>
-            <h3>Camunda Starter</h3>
-            <div class="plugin-id">JETBRAINS MARKETPLACE · 24568</div>
-          </div>
-        </div>
-        <p class="plugin-description">Crie projetos Camunda por meio de um assistente visual, configurando linguagem, build e módulos.</p>
-        <div class="plugin-badges" aria-label="Informações do plugin">
-          <img src="https://img.shields.io/jetbrains/plugin/v/24568?style=flat-square&label=vers%C3%A3o" alt="Versão">
-          <img src="https://img.shields.io/jetbrains/plugin/d/24568?style=flat-square&label=downloads" alt="Downloads">
-          <img src="https://img.shields.io/jetbrains/plugin/r/rating/24568?style=flat-square&label=avalia%C3%A7%C3%A3o" alt="Avaliação">
-        </div>
-        <a class="plugin-open" href="https://plugins.jetbrains.com/plugin/24568-camunda-starter" target="_blank" rel="noopener noreferrer">Ver na JetBrains Marketplace <span aria-hidden="true">↗</span></a>
-      </article>
-    </div>
+    <div class="plugin-grid" id="plugin-grid" aria-live="polite"></div>
   </section>
 
   <footer class="page-footer">
@@ -404,3 +252,4 @@
     <a href="https://plugins.jetbrains.com/vendor/Elton%20Sandr%C3%A9" target="_blank" rel="noopener noreferrer">JetBrains Marketplace vendor profile</a>
   </footer>
 </main>
+<script src="./assets/plugins.js" defer></script>
