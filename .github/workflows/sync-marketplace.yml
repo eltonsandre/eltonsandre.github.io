@@ -1,6 +1,12 @@
 name: Sync JetBrains Marketplace
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/sync-marketplace.yml"
+      - "scripts/**"
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
@@ -28,7 +34,7 @@ jobs:
         run: python scripts/download-plugin-icons.py
       - name: Commit updated metadata and icons
         run: |
-          if git diff --quiet -- data/plugins.json; then
+          if git diff --quiet -- data/plugins.json assets/plugin-icons/; then
             echo "No Marketplace changes."
             exit 0
           fi
