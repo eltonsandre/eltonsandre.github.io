@@ -24,7 +24,8 @@ function iconUrl(value, id) {
 }
 
 async function syncPlugin(plugin) {
-  const updated = { ...plugin, lastSyncedAt: new Date().toISOString() };
+  const { lastSyncedAt: _ignoredTimestamp, ...stablePlugin } = plugin;
+  const updated = { ...stablePlugin };
 
   try {
     const details = await getJson(`/plugins/${plugin.id}`);
