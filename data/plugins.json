@@ -2,91 +2,100 @@
   {
     "id": 18622,
     "name": "Spring Boot Helper",
-    "description": "Assistência ao desenvolvimento Spring: navegação, inspeções e autocompletar para configurações e metadados.",
+    "description": "<p>Assist in Spring application development. Adds support for navigation, code inspections, and intelligent autocompletion for <a href=\"https://spring.io/projects\">Spring</a> configuration files , Spring reference\nconfiguration, Spring metadata documentation.(Support: Java, Kotlin, <code>application-*.yaml</code> and <code>bootstrap-*.properties</code>)</p>\n\n\n\n<h2>Features</h2>\n\n<h3>Configuration File Assistance</h3>\n\n<ul><li><p><strong>Smart Autocompletion:</strong> Offers suggestions for both Spring Boot and custom configuration properties. Supports abbreviated (<code>sp.d</code>) and partial (<code>port</code>) matching.</p><a> <img alt=\"Autocomplete in action\" width=\"700\" src=\"https://github.com/eltonsandre/intellij-spring-boot-assistant/blob/main/gif/completion-hints.gif?raw=true\"> </a>\n</li></ul>\n\n\n<ul><li><strong>Quick Documentation:</strong> Displays Javadoc on hover for properties and groups.</li></ul>\n\n\n<ul><li><p><strong>Go to Definition:</strong> Navigates directly to a property's source definition with <code>Ctrl+Click</code>.</p>  <a> <img alt=\"Go to definition in action\" width=\"700\" src=\"https://github.com/eltonsandre/intellij-spring-boot-assistant/blob/main/gif/goto-key-value.gif?raw=true\"> </a>\n</li></ul>\n\n<h3>Productivity Tools</h3>\n\n<ul><li><p><strong>File Conversion:</strong> Convert configuration files between YAML (<code>.yml</code>) and Properties (<code>.properties</code>) formats. 🔀</p><img alt=\"File Actions\" width=\"700\" src=\"https://plugins.jetbrains.com/files/18622/screenshot_02f246b2-d681-445b-8b1c-39b6d07019d6\">\n</li><li><p><strong>Copy Property Keys:</strong> Right-click a key to copy it as plain text or an environment variable.</p>  <img alt=\"Editor Actions\" width=\"700\" src=\"https://plugins.jetbrains.com/files/18622/screenshot_53418c98-5697-4c48-b904-0c90d4341c71\">\n</li></ul>\n\n\n<ul><li><p><strong>Copy as cURL:</strong> Right-click a request mapping in a <code>@RestController</code> to copy it as a cURL command.🧭 (beta).</p>  <img alt=\"cURL Action\" width=\"700\" src=\"https://plugins.jetbrains.com/files/18622/screenshot_783fcfa3-0cdd-42ef-b8a9-37ad03b73683\">\n</li></ul>\n\n<h3>Spring Initializr</h3>\n\n<blockquote><p><strong>Note:</strong> This feature has been moved to its own plugin: <a href=\"https://plugins.jetbrains.com/plugin/23564-spring-initializr-helper\">Spring Initializr helper <img src=\"https://plugins.jetbrains.com/files/23564/607329/icon/default.svg\" alt=\"springinitializrhelper icon\"></a></p></blockquote>\n\n<ul><li><p>Bootstrap new projects or modules using the <code>File / New / Project / Spring Initializr</code> wizard.</p><p><a><img alt=\"Spring Initializr in action\" width=\"700\" src=\"https://github.com/eltonsandre/intellij-spring-boot-assistant/blob/main/gif/spring-initializr.gif?raw=true\"> </a></p></li></ul>\n\n\n\n\n<h2>Usage</h2>\n\n\n<p>Assuming that you have Spring boot's autoconfiguration jars are present in the classpath, this plugin will automatically allows you to autocomplete\nproperties as suggestions in all your <code>yml</code> files</p>\n\n<p>Suggestions would appear as soon as you type/press <code>Ctrl+Space</code>.</p>\n\n<p>Short form suggestions are also supported such as, <code>sp.d</code> will show you <code>spring.data</code>, <code>spring.datasource</code>, e.t.c as suggestions that make your typing\nfaster</p>\n\n<p>In addition to libraries in the classpath, the plugin also allows you to have your own <code>@ConfigurationProperties</code> available as suggestions in all\nyour <code>yml</code> files.</p>\n\n<p>For this to work, you need to ensure the following steps are followed for your project/module</p>\n\n<p><a href=\"https://docs.spring.io/spring-boot/docs/current/reference/html/configuration-metadata.html#appendix.configuration-metadata.annotation-processor.configuring\">Configuring the Annotation Processor</a></p>\n",
     "url": "https://plugins.jetbrains.com/plugin/18622",
-    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=18622",
-    "version": null,
-    "downloads": null,
-    "rating": null
+    "icon": "./assets/plugin-icons/18622.svg",
+    "version": "2023.3.6",
+    "downloads": 992984,
+    "rating": 4.06645,
+    "lastSyncedAt": "2026-12-16T22:57:59.580Z"
   },
   {
     "id": 22284,
     "name": "Kafka Client",
-    "description": "Gerencie clusters e tópicos Kafka, publique e consuma mensagens e integre Schema Registry com JSON, Avro e Protobuf.",
+    "description": "<p>A powerful client for Apache Kafka. It provides support for multiple clusters, allowing you to efficiently manage topics, publish and consume messages, and perform various Kafka-related operations right within IntelliJ.</p>\n\n<p><strong>Multiple clusters support:</strong></p>\n<ul><li>Easily manage different Kafka clusters through the plugin.</li></ul>\n\n<p><strong>Topics Management:</strong></p>\n<ul><li>Create, delete, and modify topic partitions with ease.</li><li>Display system topics.</li><li>Search topics using regular expressions.</li></ul>\n\n<p><strong>Message Consumption:</strong></p>\n<ul><li>Consume messages using different strategies.</li><li>Wait for messages within the specified poll time.</li><li>Read the latest messages from a topic.</li><li>Read messages from a specific partition with a specific offset.</li></ul>\n\n<p><strong>Message Publishing:</strong></p>\n<ul><li>Publish String/Byte serialized messages.</li><li>Integration with Schema Registry for serialization into JSON, AVRO, and Protobuf.</li></ul>\n\n<p><strong>Bulk Message Generation:</strong></p>\n<ul><li>Generate a large volume of messages quickly using a defined template.</li></ul>\n\n<p><strong>Additional Operations:</strong></p>\n<ul><li>Copy topic messages into another topic/clusterConfig.</li><li>Delete messages from a topic.</li><li>Search for specific patterns in the key or value of the topic.</li></ul>",
     "url": "https://plugins.jetbrains.com/plugin/22284",
-    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=22284",
-    "version": null,
-    "downloads": null,
-    "rating": null
+    "icon": "./assets/plugin-icons/22284.svg",
+    "version": "2025.2.2",
+    "downloads": 21553,
+    "rating": 4.06645,
+    "lastSyncedAt": "2026-12-16T22:58:00.135Z"
   },
   {
     "id": 23999,
-    "name": "MongoDB",
-    "description": "Ferramentas para trabalhar com bancos MongoDB diretamente na IDE.",
+    "name": "Mongo DB",
+    "description": "<p>This plugin seamlessly integrates MongoDB servers with a database/collections tree structure, along with providing a Query Runner and an integrated Shell console.</p>\n\n<ul><li>MongoDB documents Browser</li><li>MongoDB documents Editor</li><li>Filter/Project/Sort queries</li><li>Aggregation queries</li><li>Console commands runner</li><li>Pagination support</li></ul>",
     "url": "https://plugins.jetbrains.com/plugin/23999",
-    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=23999",
-    "version": null,
-    "downloads": null,
-    "rating": null
+    "icon": "./assets/plugin-icons/23999.svg",
+    "version": "2024.3.2",
+    "downloads": 13118,
+    "rating": 4.06645,
+    "lastSyncedAt": "2026-12-16T22:58:00.529Z"
   },
   {
     "id": 19360,
     "name": "Redis Client",
-    "description": "Cliente Redis para IntelliJ com conexões Standalone, Sentinel, Cluster e SSH, além de navegação e operações em chaves.",
+    "description": "<p>Redis client connection management and data manipulation for IntelliJ IDEs.\nAn advanced GUI client for Redis, Support Standalone, Sentinel, Cluster &amp; SSH, Support redis-cli, command wrap, almost all commands are supported,\nYou'll like it.</p>\n\n<h3>Features:</h3>\n<h4>Connections management</h4>\n<ul><li>Support Standalone, Sentinel, Cluster, Elasticache Redis</li><li>SSL/TLS &amp; SSH</li><li>Credential Manager</li><li>Readonly protected mode</li><li>Global connection settings and local connection settings</li></ul>\n\n<h4>DB manager</h4>\n<ul><li>Filtering and grouping of keys</li><li>Adding, modifying and deleting keys and value</li><li>Support String, List, Set, ZSet, Stream and Hash</li><li>Key parse Plain text, JSON, html, XML data formats</li><li>Seach and Pagination to values key</li><li>Batch delete(Flush DB)</li></ul>\n<h4>Support redis CLI &amp; command wrap</h4>\n<h4>Information and statistical values about the Redis server</h4>\n\n\n<h3>Add new a connection</h3>\n<p><img src=\"https://raw.githubusercontent.com/eltonsandre/intellij-redis/main/gif/new-connection.gif\" alt=\"Add new a connection\">\n<img src=\"https://raw.githubusercontent.com/eltonsandre/intellij-redis/main/gif/all-connection.gif\" alt=\"Add new a connection\"></p>\n\n<h3>Cluster connection</h3>\n\n\n<p><img src=\"https://raw.githubusercontent.com/eltonsandre/intellij-redis/main/gif/new-connection-global.gif\" alt=\"new cluster connection\"></p>\n\n<h3>Sentinel connection</h3>\n\n\n<p><img src=\"https://raw.githubusercontent.com/eltonsandre/intellij-redis/main/gif/readonly-new-sentinel.gif\" alt=\"new sentinel connection\"></p>\n\n<h3>DB view</h3>\n\n\n<p><img src=\"https://raw.githubusercontent.com/eltonsandre/intellij-redis/main/gif/db-view.gif\" alt=\"DB view\"></p>\n\n<h3>Keys management</h3>\n\n\n<p><img src=\"https://raw.githubusercontent.com/eltonsandre/intellij-redis/main/gif/key-manager.gif\" alt=\"Keys management\"></p>\n\n<h3>Flush DB</h3>\n\n\n<p><img src=\"https://raw.githubusercontent.com/eltonsandre/intellij-redis/main/gif/flush-db.gif\" alt=\"Flush DB\"></p>\n\n<h3>Redis Command/Console</h3>\n\n\n<p><img src=\"https://raw.githubusercontent.com/eltonsandre/intellij-redis/main/gif/redis-command.gif\" alt=\"Redis CommandConsole\"></p>\n\n<h3>Redis Information</h3>\n\n\n<p><img src=\"https://raw.githubusercontent.com/eltonsandre/intellij-redis/main/gif/redis-info.gif\" alt=\"Redis Information\"></p>",
     "url": "https://plugins.jetbrains.com/plugin/19360",
-    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=19360",
-    "version": null,
-    "downloads": null,
-    "rating": null
+    "icon": "./assets/plugin-icons/19360.svg",
+    "version": "2023.3.0",
+    "downloads": 19194,
+    "rating": 4.06645,
+    "lastSyncedAt": "2026-12-16T22:58:00.922Z"
   },
   {
     "id": 23564,
     "name": "Spring Initializr Helper",
-    "description": "Crie projetos Spring Boot e Spring Cloud a partir do assistente Spring Initializr diretamente na IDE.",
+    "description": "<p>Provides Spring Initializr New Project wizard.\nBootstrap spring applications using <b>spring boot</b> &amp; <b>spring cloud dataflow</b> starters<br>\nSpring Initializr provides an extensible API to generate JVM-based projects with implementations for several common concepts:</p>\n<ul><li>Basic language generation for Java, Kotlin and Groovy.</li><li>Build system abstraction with implementations for Apache Maven and Gradle.</li><li><code>.gitignore</code> support. </li><li>Several hook-points for custom resources generations.</li></ul>\n\n\n<p><strong>This Plugin Depends on <a href=\"https://plugins.jetbrains.com/plugin/18622-spring-boot-helper/\">Spring boot helper</a></strong></p>\n\n<p>📄 <a href=\"https://github.com/eltonsandre/intellij-spring-boot-helper#usage\">Documentation</a></p>",
     "url": "https://plugins.jetbrains.com/plugin/23564",
-    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=23564",
-    "version": null,
-    "downloads": null,
-    "rating": null
+    "icon": "./assets/plugin-icons/23564.svg",
+    "version": "2023.3.3",
+    "downloads": 103025,
+    "rating": 4.06645,
+    "lastSyncedAt": "2026-12-16T22:58:01.306Z"
   },
   {
     "id": 19027,
     "name": "Quarkus Assistant",
-    "description": "Adicione projetos Quarkus ao IntelliJ com o assistente de criação baseado no Quarkus Initializr.",
+    "description": "<p>Add module in 'new project' to create Quarkus scaffold</p>\n\n<a> <img alt=\"Spring Intilializr in action\" width=\"500\" src=\"https://github.com/eltonsandre/intellij-quarkus-assistant/blob/main/demo/quarkus-initializr.gif?raw=true\"></a>\n\n\n<p>site: <a href=\"https://code.quarkus.io/\">https://code.quarkus.io/</a>\n📄 <a href=\"https://github.com/eltonsandre/intellij-quarkus-assistant#usage\">Documentation</a></p>",
     "url": "https://plugins.jetbrains.com/plugin/19027",
-    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=19027",
-    "version": null,
-    "downloads": null,
-    "rating": null
+    "icon": "./assets/plugin-icons/19027.svg",
+    "version": "2023.3.0",
+    "downloads": 10099,
+    "rating": 4.06645,
+    "lastSyncedAt": "2026-12-16T22:58:01.717Z"
   },
   {
     "id": 23687,
     "name": "Micronaut Launch",
-    "description": "Crie projetos Micronaut pela interface do IntelliJ, escolhendo linguagem, build tool, versão Java e recursos.",
+    "description": "<p>Provides Micronaut launch New Project wizard.\nMicronaut Launch is a Project wizard that allows you to create Micronaut projects through an interface instead of using the console CLI. \nYou can set the application type, the project name, the language (Java, Kotlin, Groovy), the build tool (Maven, Gradle),\nthe Java version and the features you need to develop your software.</p>\n\n<p>📄 <a href=\"https://github.com/eltonsandre/intellij-micronaut-launch#usage\">Documentation</a></p>",
     "url": "https://plugins.jetbrains.com/plugin/23687",
-    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=23687",
-    "version": null,
-    "downloads": null,
-    "rating": null
+    "icon": "./assets/plugin-icons/23687.svg",
+    "version": "2023.3.0",
+    "downloads": 1515,
+    "rating": 4.06645,
+    "lastSyncedAt": "2026-12-16T22:58:02.109Z"
   },
   {
     "id": 26970,
     "name": "Vaden Starter",
-    "description": "Assistente para iniciar projetos com Vaden diretamente no IntelliJ IDEA.",
+    "description": "<p>Provides Vaden Starter New Project wizard.\nVaden Starter allows you to create Dart backend projects through an interface instead of using the console CLI.<br>\nYou can set the project name, the language (<b>Dart</b>), the dependencies you need to develop your software.</p>\n\n<a> <img alt=\"Vaden Starter gif\" width=\"600\" src=\"https://plugins.jetbrains.com/files/26970/screenshot_5bc2b2f3-16a1-4736-8766-3520fef732d5\"> </a>",
     "url": "https://plugins.jetbrains.com/plugin/26970-vaden-starter",
-    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=26970",
-    "version": null,
-    "downloads": null,
-    "rating": null
+    "icon": "./assets/plugin-icons/26970.svg",
+    "version": "2023.3.1",
+    "downloads": 551,
+    "rating": 4.06645,
+    "lastSyncedAt": "2026-12-16T22:58:02.498Z"
   },
   {
     "id": 24568,
     "name": "Camunda Starter",
-    "description": "Crie projetos Camunda por meio de um assistente visual, configurando linguagem, build e módulos.",
+    "description": "<p>Provides Camunda Start New Project wizard.\nCamunda Start allows you to create Camunda projects through an interface instead of using the console CLI. You can set the <br>\napplication type, the project name, the language (<b>Java</b>), the build tool (<b>Maven</b>), the Java version and the <br>\nmodules you need to develop your software.</p>\n\n<p>📄 <a href=\"https://github.com/eltonsandre/intellij-camunda-starter#usage\">Documentation</a></p>",
     "url": "https://plugins.jetbrains.com/plugin/24568-camunda-starter",
-    "icon": "https://plugins.jetbrains.com/api/icon?pluginId=24568",
-    "version": null,
-    "downloads": null,
-    "rating": null
+    "icon": "./assets/plugin-icons/24568.svg",
+    "version": "2023.3.1",
+    "downloads": 1283,
+    "rating": 4.06645,
+    "lastSyncedAt": "2026-12-16T22:58:02.890Z"
   }
 ]
