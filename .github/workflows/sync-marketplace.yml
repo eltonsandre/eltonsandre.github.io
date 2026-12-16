@@ -11,6 +11,10 @@ on:
     - cron: "0 */6 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: marketplace-sync
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -32,6 +36,43 @@ jobs:
         run: node scripts/update-marketplace.js
       - name: Download original plugin icons
         run: python scripts/download-plugin-icons.py
+      - name: Validate plugin icons
+        run: |
+          python - <<'PY'
+          import json
+          import struct
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          root = Path.cwd()
+          plugins = json.loads((root / "data/plugins.json").read_text(encoding="utf-8"))
+          errors = []
+          for plugin in plugins:
+              plugin_id = plugin["id"]
+              icon = plugin.get("icon", "")
+              if not isinstance(icon, str) or not icon.startswith("./assets/plugin-icons/"):
+                  errors.append(f"{plugin_id}: ícone não foi salvo localmente ({icon})")
+                  continue
+              path = root / icon[2:]
+              if not path.is_file():
+                  errors.append(f"{plugin_id}: arquivo inexistente ({path})")
+                  continue
+              try:
+                  if path.suffix.lower() == ".svg":
+                      tag = ET.parse(path).getroot().tag.rsplit("}", 1)[-1]
+                      if tag != "svg":
+                          raise ValueError("raiz XML não é <svg>")
+                  elif path.suffix.lower() == ".png":
+                      if path.read_bytes()[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+                          raise ValueError("assinatura PNG inválida")
+                  else:
+                      raise ValueError(f"formato não suportado: {path.suffix}")
+              except Exception as error:
+                  errors.append(f"{plugin_id}: {error}")
+          if errors:
+              raise SystemExit("Validação dos ícones falhou:\\n" + "\\n".join(errors))
+          print(f"Ícones locais validados: {len(plugins)}/{len(plugins)}")
+          PY
       - name: Commit updated metadata and icons
         run: |
           if git diff --quiet -- data/plugins.json assets/plugin-icons/; then
