@@ -1,4 +1,4 @@
-const fs = require("node:fs/promises");
+import fs from "node:fs/promises";
 
 const DATA_FILE = new URL("../data/plugins.json", import.meta.url);
 const BASE = "https://plugins.jetbrains.com/api";
