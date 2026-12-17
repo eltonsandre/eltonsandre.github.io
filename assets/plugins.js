@@ -45,6 +45,20 @@
 
   function loading(image) { image.loading = "lazy"; }
 
+  function plainDescription(value, fallback) {
+    if (typeof value !== "string" || !value.trim()) return fallback;
+    const document = new DOMParser().parseFromString(value, "text/html");
+    const plainText = (document.body.textContent || "").replace(/\\s+/g, " ").trim();
+    if (!plainText) return fallback;
+
+    const maxLength = 190;
+    if (plainText.length <= maxLength) return plainText;
+
+    const shortened = plainText.slice(0, maxLength - 1).replace(/\\s+\\S*$/, "").trim();
+    return shortened + "…";
+  }
+
+
   function render(plugins) {
     const fragment = document.createDocumentFragment();
     plugins.forEach((plugin) => {
@@ -53,7 +67,7 @@
       const fallbackItem = fallback.find((item) => item.id === id);
       const base = fallbackItem || { id, name: "Plugin", description: "", url: `https://plugins.jetbrains.com/plugin/${id}` };
       const name = plugin.name || base.name;
-      const description = plugin.description || base.description;
+      const description = plainDescription(plugin.description, base.description);
       const url = safeUrl(plugin.url, base.url);
       const card = document.createElement("article");
       card.className = "plugin-card";
