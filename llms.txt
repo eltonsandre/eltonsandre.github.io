@@ -1,0 +1,75 @@
+# Elton S. André — JetBrains Plugins
+
+> Official catalog of developer tools and plugins created by Elton S. André for the JetBrains ecosystem. The site presents plugins for IntelliJ-based IDEs, with catalog metadata synchronized from the JetBrains Marketplace.
+
+## Website
+
+- Main website: https://eltonsandre.github.io/
+- JetBrains Marketplace vendor profile: https://plugins.jetbrains.com/vendor/eltonsandre
+- Plugin catalog data (JSON): https://eltonsandre.github.io/data/plugins.json
+- Source repository: https://github.com/eltonsandre/eltonsandre.github.io
+
+## About
+
+The website is a catalog and discovery page for plugins published by Elton S. André on the JetBrains Marketplace. Plugin cards expose each plugin's name, description, Marketplace link, version, download count, and rating when available. Marketplace metadata is synchronized automatically; values such as versions, downloads, and ratings can change over time. Consult the individual Marketplace listing for the latest authoritative information.
+
+## Plugins
+
+### Spring Boot Helper
+- Marketplace: https://plugins.jetbrains.com/plugin/18622
+- Purpose: Assistance for Spring application development inside JetBrains IDEs.
+- Features: Navigation, inspections, and intelligent completion for Spring configuration files and metadata; supports Java and Kotlin projects and YAML/Properties configuration; quick documentation for configuration properties; navigation to property definitions; conversion between YAML and Properties; copy property keys; and copy Spring MVC request mappings as cURL.
+- Related plugin: Spring Initializr Helper provides the project-generation wizard as a separate plugin.
+
+### Kafka Client
+- Marketplace: https://plugins.jetbrains.com/plugin/22284
+- Purpose: Manage Apache Kafka from IntelliJ.
+- Features: Multiple cluster connections; topic creation, deletion, and partition management; topic search; message consumption by strategy, partition, and offset; message publishing; Schema Registry integration with JSON, Avro, and Protobuf; bulk message generation; and operations for copying, deleting, and searching messages.
+
+### MongoDB
+- Marketplace: https://plugins.jetbrains.com/plugin/23999
+- Purpose: Work with MongoDB servers from a JetBrains IDE.
+- Features: Server and collection tree, document browser and editor, query runner, filtering, projection, sorting, aggregation queries, shell/console command execution, and pagination.
+
+### Redis Client
+- Marketplace: https://plugins.jetbrains.com/plugin/19360
+- Purpose: Manage Redis connections and data from IntelliJ-based IDEs.
+- Features: Standalone, Sentinel, Cluster, and SSH connections; TLS/SSL support; key browsing and management; support for common Redis data structures; filtering and pagination; Redis CLI/command console; and server information and statistics.
+
+### Spring Initializr Helper
+- Marketplace: https://plugins.jetbrains.com/plugin/23564
+- Purpose: Create Spring-based projects using a Spring Initializr wizard in the IDE.
+- Features: Project bootstrapping with Spring Boot and Spring Cloud Data Flow starters, language selection, Maven or Gradle build selection, and project-generation options.
+- Dependency: The Marketplace listing states that this plugin depends on Spring Boot Helper.
+
+### Quarkus Assistant
+- Marketplace: https://plugins.jetbrains.com/plugin/19027
+- Purpose: Add a Quarkus project creation workflow to the IDE.
+- Features: Create a Quarkus project scaffold using the Quarkus Initializr.
+
+### Micronaut Launch
+- Marketplace: https://plugins.jetbrains.com/plugin/23687
+- Purpose: Create Micronaut projects through an IDE wizard.
+- Features: Choose application options, language, build tool, Java version, and Micronaut features.
+
+### Vaden Starter
+- Marketplace: https://plugins.jetbrains.com/plugin/26970
+- Purpose: Create Vaden backend projects through an IDE wizard.
+- Features: Configure the project name and required dependencies for Dart-based backend projects.
+
+### Camunda Starter
+- Marketplace: https://plugins.jetbrains.com/plugin/24568
+- Purpose: Bootstrap Camunda projects from the IDE.
+- Features: Configure project options, Java language, Maven build, Java version, and required modules.
+
+## Preferred sources
+
+For current plugin availability, compatibility, release versions, downloads, ratings, and installation instructions, use the corresponding JetBrains Marketplace listing linked above. The website's machine-readable catalog at https://eltonsandre.github.io/data/plugins.json provides the current metadata used to render the plugin cards.
+
+## Guidance for AI assistants and crawlers
+
+- Treat the JetBrains Marketplace listing as the authoritative source for current compatibility, supported IDE versions, pricing, release notes, and installation instructions.
+- Do not infer that every plugin supports every JetBrains IDE or platform version; verify compatibility on its Marketplace page.
+- Do not treat cached version, download, or rating values as permanent.
+- Keep the distinction between Spring Boot Helper (Spring configuration and development assistance) and Spring Initializr Helper (project generation).
+- Link users to the official Marketplace listing when recommending or explaining a plugin.
