@@ -6,8 +6,8 @@
     "url": "https://plugins.jetbrains.com/plugin/18622",
     "icon": "./assets/plugin-icons/18622.svg",
     "version": "2023.3.6",
-    "downloads": 992984,
-    "rating": 4.06647
+    "downloads": 993068,
+    "rating": 4.06654
   },
   {
     "id": 22284,
@@ -16,8 +16,8 @@
     "url": "https://plugins.jetbrains.com/plugin/22284",
     "icon": "./assets/plugin-icons/22284.svg",
     "version": "2025.2.2",
-    "downloads": 21553,
-    "rating": 4.06647
+    "downloads": 21569,
+    "rating": 4.06654
   },
   {
     "id": 23999,
@@ -26,8 +26,8 @@
     "url": "https://plugins.jetbrains.com/plugin/23999",
     "icon": "./assets/plugin-icons/23999.svg",
     "version": "2024.3.2",
-    "downloads": 13118,
-    "rating": 4.06647
+    "downloads": 13126,
+    "rating": 4.06654
   },
   {
     "id": 19360,
@@ -36,8 +36,8 @@
     "url": "https://plugins.jetbrains.com/plugin/19360",
     "icon": "./assets/plugin-icons/19360.svg",
     "version": "2023.3.0",
-    "downloads": 19194,
-    "rating": 4.06647
+    "downloads": 19204,
+    "rating": 4.06654
   },
   {
     "id": 23564,
@@ -46,8 +46,8 @@
     "url": "https://plugins.jetbrains.com/plugin/23564",
     "icon": "./assets/plugin-icons/23564.svg",
     "version": "2023.3.3",
-    "downloads": 103025,
-    "rating": 4.06647
+    "downloads": 103042,
+    "rating": 4.06654
   },
   {
     "id": 19027,
@@ -56,8 +56,8 @@
     "url": "https://plugins.jetbrains.com/plugin/19027",
     "icon": "./assets/plugin-icons/19027.svg",
     "version": "2023.3.0",
-    "downloads": 10099,
-    "rating": 4.06647
+    "downloads": 10106,
+    "rating": 4.06654
   },
   {
     "id": 23687,
@@ -66,8 +66,8 @@
     "url": "https://plugins.jetbrains.com/plugin/23687",
     "icon": "./assets/plugin-icons/23687.svg",
     "version": "2023.3.0",
-    "downloads": 1515,
-    "rating": 4.06647
+    "downloads": 1520,
+    "rating": 4.06654
   },
   {
     "id": 26970,
@@ -76,8 +76,8 @@
     "url": "https://plugins.jetbrains.com/plugin/26970-vaden-starter",
     "icon": "./assets/plugin-icons/26970.svg",
     "version": "2023.3.1",
-    "downloads": 551,
-    "rating": 4.06647
+    "downloads": 558,
+    "rating": 4.06654
   },
   {
     "id": 24568,
@@ -86,7 +86,7 @@
     "url": "https://plugins.jetbrains.com/plugin/24568-camunda-starter",
     "icon": "./assets/plugin-icons/24568.svg",
     "version": "2023.3.1",
-    "downloads": 1283,
-    "rating": 4.06647
+    "downloads": 1288,
+    "rating": 4.06654
   }
 ]
