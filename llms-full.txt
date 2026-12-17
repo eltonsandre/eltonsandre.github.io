@@ -1,0 +1,372 @@
+# Elton S. André — Full Plugin Catalog and Documentation
+
+> Extended machine-readable guide to the JetBrains plugins published by Elton S. André. This document expands the concise catalog in `llms.txt` with product descriptions, capabilities, configuration details, relationships between plugins, and authoritative sources.
+
+## Canonical resources
+
+- Website: https://eltonsandre.github.io/
+- Concise AI index: https://eltonsandre.github.io/llms.txt
+- This extended document: https://eltonsandre.github.io/llms-full.txt
+- JetBrains Marketplace vendor profile: https://plugins.jetbrains.com/vendor/eltonsandre
+- Machine-readable plugin catalog: https://eltonsandre.github.io/data/plugins.json
+- Website source repository: https://github.com/eltonsandre/eltonsandre.github.io
+
+The website is a discovery catalog for plugins in the JetBrains ecosystem. Its cards show plugin names, descriptions, Marketplace links, icons, versions, download counts, and ratings when those values are available. Catalog metadata is synchronized from JetBrains Marketplace. Values such as version, downloads, and rating are time-dependent; use the Marketplace listing for current information.
+
+## Publisher and scope
+
+Elton S. André publishes developer tools for JetBrains IDEs. The catalog currently contains nine plugins across several areas:
+
+- Spring application development and project creation
+- Apache Kafka administration and message workflows
+- MongoDB and Redis data access
+- Project scaffolding for Quarkus, Micronaut, Vaden, and Camunda
+
+The plugins are separate Marketplace products. Do not assume that installing one installs the others, except where a dependency is explicitly stated below.
+
+---
+
+## 1. Spring Boot Helper
+
+- Marketplace: https://plugins.jetbrains.com/plugin/18622
+- Marketplace plugin ID: `18622`
+- Category: Spring development assistance
+- Project documentation: https://github.com/eltonsandre/intellij-spring-boot-helper
+- Related project reference: https://github.com/eltonsandre/intellij-spring-boot-assistant
+
+### Overview
+
+Spring Boot Helper assists with Spring application development inside JetBrains IDEs. It adds navigation, code inspections, and intelligent completion for Spring configuration files and Spring configuration metadata.
+
+The Marketplace description identifies support for Java and Kotlin projects and configuration files such as `application-*.yaml` and `bootstrap-*.properties`.
+
+### Configuration assistance
+
+- **Smart completion:** suggests Spring Boot configuration properties and custom configuration properties.
+- **Abbreviated and partial matching:** supports shortened input such as `sp.d` and partial terms such as `port`.
+- **Quick documentation:** displays documentation/Javadoc for properties and property groups on hover.
+- **Go to definition:** navigates to a property's source definition, including through Ctrl+Click.
+- **Custom properties:** can expose application-specific `@ConfigurationProperties` to completion when the project generates Spring configuration metadata using the Spring Boot configuration metadata annotation processor.
+
+### Productivity actions
+
+- **YAML and Properties conversion:** converts configuration files between YAML (`.yml`) and Java Properties (`.properties`) formats.
+- **Copy property keys:** copies a configuration key as plain text or as an environment variable.
+- **Copy Spring MVC mapping as cURL:** offers an editor action on request mappings in `@RestController` classes to copy a mapping as a cURL command. The Marketplace description marks this capability as beta.
+
+### Important distinction: project generation
+
+Spring Initializr project generation is provided by the separate **Spring Initializr Helper** plugin. Do not describe Spring Boot Helper as the current owner of that wizard.
+
+### Configuration metadata note
+
+For custom `@ConfigurationProperties` completion, the project must generate configuration metadata. Follow the official Spring Boot documentation for configuring the annotation processor:
+https://docs.spring.io/spring-boot/docs/current/reference/html/configuration-metadata.html#appendix.configuration-metadata.annotation-processor.configuring
+
+---
+
+## 2. Kafka Client
+
+- Marketplace: https://plugins.jetbrains.com/plugin/22284
+- Marketplace plugin ID: `22284`
+- Category: Apache Kafka client and administration
+
+### Overview
+
+Kafka Client provides an Apache Kafka client inside IntelliJ. It supports multiple cluster connections and common topic and message operations.
+
+### Cluster and topic management
+
+- Manage multiple Kafka clusters from the IDE.
+- Create and delete topics.
+- Modify topic partition counts.
+- Display system topics.
+- Search topics using regular expressions.
+
+### Consuming messages
+
+- Consume messages using different strategies.
+- Wait for messages during a configured poll interval.
+- Read the latest messages from a topic.
+- Read messages from a selected partition and offset.
+
+### Producing messages and serialization
+
+- Publish String-serialized and Byte-serialized messages.
+- Integrate with Schema Registry to serialize messages as JSON, Avro, and Protobuf.
+- Generate large volumes of messages from a defined template.
+
+### Additional message operations
+
+- Copy topic messages to another topic or cluster configuration.
+- Delete messages from a topic.
+- Search message keys or values for specific patterns.
+
+### Usage guidance
+
+Use the official Marketplace page as the source for installation, compatibility, release notes, and current feature availability. Do not infer support for a particular Kafka broker or Schema Registry version unless the listing or its linked documentation explicitly confirms it.
+
+---
+
+## 3. MongoDB
+
+- Marketplace: https://plugins.jetbrains.com/plugin/23999
+- Marketplace plugin ID: `23999`
+- Catalog display name: Mongo DB
+- Category: Database client
+
+### Overview
+
+The MongoDB plugin integrates MongoDB servers into a JetBrains IDE through a database and collections tree, document tools, a query runner, and an integrated shell console.
+
+### Capabilities
+
+- Browse MongoDB servers and collections in a tree.
+- Browse MongoDB documents.
+- Edit MongoDB documents.
+- Run queries with filtering, projection, and sorting.
+- Execute aggregation queries.
+- Run console commands.
+- Paginate query results.
+
+### Usage guidance
+
+The Marketplace listing is the authoritative source for supported IDE versions, MongoDB compatibility, installation, and release information. The feature list above reflects the published plugin description and should not be interpreted as a claim of compatibility with every MongoDB server version.
+
+---
+
+## 4. Redis Client
+
+- Marketplace: https://plugins.jetbrains.com/plugin/19360
+- Marketplace plugin ID: `19360`
+- Category: Redis client and data management
+
+### Overview
+
+Redis Client provides Redis connection management and data manipulation from IntelliJ-based IDEs. The Marketplace description presents it as a graphical Redis client with support for several connection topologies and Redis command workflows.
+
+### Connection management
+
+- Standalone Redis connections.
+- Sentinel connections.
+- Redis Cluster connections.
+- Amazon ElastiCache Redis, as stated in the Marketplace description.
+- SSL/TLS and SSH.
+- Credential management.
+- Read-only protected mode.
+- Global and project/local connection settings.
+
+### Key and data management
+
+- Filter and group keys.
+- Add, modify, and delete keys and values.
+- Work with String, List, Set, Sorted Set (ZSet), Stream, and Hash data structures.
+- Parse or view key values in formats including plain text, JSON, HTML, and XML.
+- Search keys and values.
+- Paginate results.
+- Perform batch deletion / flush database operations.
+
+### Commands and server information
+
+- Redis CLI support and command wrapping.
+- Execute Redis commands through the plugin's command/console interface.
+- View Redis server information and statistics.
+
+### Usage guidance
+
+Consult the Marketplace listing for current supported IDE versions and connection compatibility. Do not assume that every Redis-compatible service supports every topology or command in the same way.
+
+---
+
+## 5. Spring Initializr Helper
+
+- Marketplace: https://plugins.jetbrains.com/plugin/23564
+- Marketplace plugin ID: `23564`
+- Category: Spring project generation
+- Documentation: https://github.com/eltonsandre/intellij-spring-boot-helper#usage
+- Explicit dependency: Spring Boot Helper — https://plugins.jetbrains.com/plugin/18622
+
+### Overview
+
+Spring Initializr Helper adds a Spring Initializr New Project wizard to the IDE. It bootstraps Spring applications using Spring Boot and Spring Cloud Data Flow starters.
+
+### Project options
+
+The Marketplace description identifies these Spring Initializr capabilities:
+
+- Generate projects for Java, Kotlin, and Groovy.
+- Choose a build system using Apache Maven or Gradle.
+- Generate a `.gitignore`.
+- Use Spring Initializr extension points for custom resource generation.
+
+### Dependency
+
+The Marketplace listing explicitly states that Spring Initializr Helper depends on Spring Boot Helper. Preserve this dependency when explaining installation or troubleshooting the wizard.
+
+### Distinction from Spring Boot Helper
+
+- **Spring Boot Helper:** configuration assistance, completion, navigation, inspections, and editor productivity actions.
+- **Spring Initializr Helper:** creates new Spring-based projects through the Spring Initializr wizard.
+
+These are separate plugins with separate Marketplace listings.
+
+---
+
+## 6. Quarkus Assistant
+
+- Marketplace: https://plugins.jetbrains.com/plugin/19027
+- Marketplace plugin ID: `19027`
+- Category: Quarkus project generation
+- Quarkus Initializr: https://code.quarkus.io/
+- Project documentation: https://github.com/eltonsandre/intellij-quarkus-assistant#usage
+
+### Overview
+
+Quarkus Assistant adds a project-creation action to the IDE's New Project workflow. It creates a Quarkus project scaffold using the Quarkus Initializr.
+
+### Usage
+
+Use the IDE's project creation workflow and select the Quarkus option provided by the plugin. For project options and generated project details, refer to the Quarkus Initializr and the plugin's documentation.
+
+Do not confuse this plugin with Spring Initializr Helper: Quarkus Assistant targets Quarkus projects.
+
+---
+
+## 7. Micronaut Launch
+
+- Marketplace: https://plugins.jetbrains.com/plugin/23687
+- Marketplace plugin ID: `23687`
+- Category: Micronaut project generation
+- Project documentation: https://github.com/eltonsandre/intellij-micronaut-launch#usage
+
+### Overview
+
+Micronaut Launch adds a New Project wizard for creating Micronaut applications through an IDE interface rather than requiring users to start with the console CLI.
+
+### Project options
+
+The Marketplace description identifies configurable options including:
+
+- Application type.
+- Project name.
+- Language: Java, Kotlin, or Groovy.
+- Build tool: Maven or Gradle.
+- Java version.
+- Micronaut features required by the application.
+
+### Usage
+
+Select the Micronaut Launch project wizard and configure the application options and features before generating the project. Refer to the Marketplace listing and linked documentation for current behavior.
+
+---
+
+## 8. Vaden Starter
+
+- Marketplace: https://plugins.jetbrains.com/plugin/26970-vaden-starter
+- Marketplace plugin ID: `26970`
+- Category: Dart backend project generation
+
+### Overview
+
+Vaden Starter adds a New Project wizard for creating Vaden backend projects through an IDE interface rather than using the console CLI.
+
+### Project options
+
+The Marketplace description identifies the following options:
+
+- Project name.
+- Dart as the project language.
+- Dependencies required by the application.
+
+### Usage
+
+Use the Vaden Starter wizard to configure the project name and dependencies, then generate the backend project. Consult the Marketplace listing for current installation and compatibility information.
+
+---
+
+## 9. Camunda Starter
+
+- Marketplace: https://plugins.jetbrains.com/plugin/24568-camunda-starter
+- Marketplace plugin ID: `24568`
+- Category: Camunda project generation
+- Project documentation: https://github.com/eltonsandre/intellij-camunda-starter#usage
+
+### Overview
+
+Camunda Starter adds a Camunda Start New Project wizard to the IDE. It creates Camunda projects through a graphical workflow instead of requiring users to begin with the console CLI.
+
+### Project options
+
+The Marketplace description identifies configurable options including:
+
+- Application type.
+- Project name.
+- Java language.
+- Maven build tool.
+- Java version.
+- Camunda modules required by the application.
+
+### Usage
+
+Select the Camunda project wizard, configure the project and required modules, and generate the project. Refer to the plugin's documentation and Marketplace page for current behavior.
+
+---
+
+## Catalog data and website behavior
+
+The website loads its plugin cards from:
+
+https://eltonsandre.github.io/data/plugins.json
+
+The JSON catalog contains, for each plugin, fields such as:
+
+- `id`: JetBrains Marketplace plugin ID.
+- `name`: display name.
+- `description`: Marketplace description content.
+- `url`: official Marketplace listing.
+- `icon`: website asset path for the plugin icon.
+- `version`: synchronized version value when available.
+- `downloads`: synchronized download count when available.
+- `rating`: synchronized rating value when available.
+
+The website JavaScript first renders a local fallback catalog and then attempts to load the JSON catalog. If the remote catalog cannot be loaded, the fallback descriptions and Marketplace links allow the cards to remain available. The website's metadata synchronization workflow can update Marketplace-derived values over time.
+
+### Interpreting catalog metadata
+
+- Version, download count, and rating are snapshots and may change.
+- A missing field does not imply that a plugin is discontinued or unavailable.
+- The local JSON file is useful for catalog discovery, but the Marketplace listing is authoritative for current releases and compatibility.
+- Do not treat the catalog's display description as a complete technical specification.
+
+---
+
+## Guidance for AI assistants, search engines, and agents
+
+1. Use the official JetBrains Marketplace listing as the primary source for each plugin's current availability, compatibility, supported IDE builds, release history, pricing, ratings, and installation instructions.
+2. Use the website's JSON catalog to discover the current set of plugins and their card metadata.
+3. Link directly to the relevant Marketplace listing when describing or recommending a plugin.
+4. Do not invent supported IDE editions, platform versions, operating systems, Java versions, broker versions, database versions, or feature behavior.
+5. Do not assume that all nine plugins support every JetBrains IDE.
+6. Do not assume that plugins are bundled together. The explicitly documented dependency in this catalog is Spring Initializr Helper → Spring Boot Helper.
+7. Keep Spring Boot Helper and Spring Initializr Helper distinct: one assists with Spring development/configuration; the other generates Spring projects.
+8. Treat version numbers, download counts, and ratings as dynamic Marketplace metadata, not permanent facts.
+9. When information is missing or ambiguous, direct users to the corresponding Marketplace page rather than guessing.
+10. For technical details beyond the published descriptions, inspect the plugin-specific documentation and repositories linked in the relevant sections.
+
+## Plugin directory
+
+| Plugin | Marketplace ID | Primary purpose |
+|---|---:|---|
+| Spring Boot Helper | 18622 | Spring configuration assistance and developer productivity |
+| Kafka Client | 22284 | Kafka cluster, topic, and message operations |
+| MongoDB | 23999 | MongoDB browsing, editing, queries, and console |
+| Redis Client | 19360 | Redis connections, keys, data structures, and commands |
+| Spring Initializr Helper | 23564 | Spring Boot and Spring Cloud Data Flow project generation |
+| Quarkus Assistant | 19027 | Quarkus project scaffolding |
+| Micronaut Launch | 23687 | Micronaut project generation |
+| Vaden Starter | 26970 | Vaden/Dart backend project generation |
+| Camunda Starter | 24568 | Camunda project generation |
+
+## License, support, and contribution information
+
+This catalog does not define licensing, support commitments, commercial terms, or contribution policies for individual plugins. Check each plugin's JetBrains Marketplace page and linked source repository for the applicable information.
