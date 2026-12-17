@@ -46,12 +46,33 @@ async function syncPlugin(plugin) {
     console.warn(`[plugin ${plugin.id}] version unavailable; retaining fallback:`, error.message);
   }
 
+  // Never preserve a stale rating when the Marketplace rating endpoint fails
+  // or the plugin has no votes.
+  delete updated.rating;
   try {
     const rating = await getJson(`/plugins/${plugin.id}/rating`);
-    const mean = rating?.meanRating ?? rating?.rating ?? rating?.averageRating;
-    if (nonEmpty(mean)) updated.rating = mean;
+    const votes = rating?.votes;
+    const meanVote = Number(rating?.meanRating ?? rating?.meanVote);
+    if (votes && typeof votes === "object" && Number.isFinite(meanVote)) {
+      let voteCount = 0;
+      let voteSum = 0;
+      for (const [stars, countValue] of Object.entries(votes)) {
+        const starValue = Number(stars);
+        const count = Number(countValue);
+        if (Number.isInteger(starValue) && starValue >= 1 && starValue <= 5 && Number.isFinite(count) && count > 0) {
+          voteCount += count;
+          voteSum += starValue * count;
+        }
+      }
+
+      if (voteCount > 0) {
+        // JetBrains Marketplace Bayesian rating:
+        // (sum of user ratings + 2 * global mean vote) / (vote count + 2).
+        updated.rating = Number(((voteSum + 2 * meanVote) / (voteCount + 2)).toFixed(2));
+      }
+    }
   } catch (error) {
-    console.warn(`[plugin ${plugin.id}] rating unavailable; retaining fallback:`, error.message);
+    console.warn(`[plugin ${plugin.id}] rating unavailable; omitting rating:`, error.message);
   }
 
   return updated;
