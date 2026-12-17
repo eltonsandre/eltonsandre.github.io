@@ -47,17 +47,32 @@
 
   function plainDescription(value, fallback) {
     if (typeof value !== "string" || !value.trim()) return fallback;
-    const document = new DOMParser().parseFromString(value, "text/html");
-    const plainText = (document.body.textContent || "").replace(/\\s+/g, " ").trim();
+
+    let plainText = value;
+    // Marketplace descriptions may arrive as HTML or as HTML-escaped text.
+    // Parse repeatedly so escaped tags such as &lt;p&gt; are also removed.
+    for (let i = 0; i < 3; i += 1) {
+      const parsed = new DOMParser().parseFromString(plainText, "text/html");
+      const nextText = parsed.body.textContent || "";
+      if (nextText === plainText) break;
+      plainText = nextText;
+    }
+
+    // Defensive cleanup for any tag-like text left after entity decoding.
+    plainText = plainText
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;|&#160;/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
     if (!plainText) return fallback;
 
-    const maxLength = 190;
+    const maxLength = 150;
     if (plainText.length <= maxLength) return plainText;
 
-    const shortened = plainText.slice(0, maxLength - 1).replace(/\\s+\\S*$/, "").trim();
+    const shortened = plainText.slice(0, maxLength - 1).replace(/\s+\S*$/, "").trim();
     return shortened + "…";
   }
-
 
   function render(plugins) {
     const fragment = document.createDocumentFragment();
