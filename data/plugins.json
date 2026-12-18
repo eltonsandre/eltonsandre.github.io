@@ -6,7 +6,7 @@
     "url": "https://plugins.jetbrains.com/plugin/18622",
     "icon": "./assets/plugin-icons/18622.svg",
     "version": "2023.3.6",
-    "downloads": 993068,
+    "downloads": 993144,
     "rating": 4.95
   },
   {
@@ -16,7 +16,7 @@
     "url": "https://plugins.jetbrains.com/plugin/22284",
     "icon": "./assets/plugin-icons/22284.svg",
     "version": "2025.2.2",
-    "downloads": 21569,
+    "downloads": 21584,
     "rating": 4.6
   },
   {
@@ -26,7 +26,7 @@
     "url": "https://plugins.jetbrains.com/plugin/23999",
     "icon": "./assets/plugin-icons/23999.svg",
     "version": "2024.3.2",
-    "downloads": 13126,
+    "downloads": 13135,
     "rating": 4.63
   },
   {
@@ -36,7 +36,7 @@
     "url": "https://plugins.jetbrains.com/plugin/19360",
     "icon": "./assets/plugin-icons/19360.svg",
     "version": "2023.3.0",
-    "downloads": 19204,
+    "downloads": 19212,
     "rating": 4.77
   },
   {
@@ -46,7 +46,7 @@
     "url": "https://plugins.jetbrains.com/plugin/23564",
     "icon": "./assets/plugin-icons/23564.svg",
     "version": "2023.3.3",
-    "downloads": 103042,
+    "downloads": 103061,
     "rating": 4.63
   },
   {
@@ -56,7 +56,7 @@
     "url": "https://plugins.jetbrains.com/plugin/19027",
     "icon": "./assets/plugin-icons/19027.svg",
     "version": "2023.3.0",
-    "downloads": 10106,
+    "downloads": 10112,
     "rating": 4.84
   },
   {
@@ -66,7 +66,7 @@
     "url": "https://plugins.jetbrains.com/plugin/23687",
     "icon": "./assets/plugin-icons/23687.svg",
     "version": "2023.3.0",
-    "downloads": 1520,
+    "downloads": 1525,
     "rating": 4.53
   },
   {
@@ -76,7 +76,7 @@
     "url": "https://plugins.jetbrains.com/plugin/26970-vaden-starter",
     "icon": "./assets/plugin-icons/26970.svg",
     "version": "2023.3.1",
-    "downloads": 558,
+    "downloads": 562,
     "rating": 4.38
   },
   {
@@ -86,7 +86,7 @@
     "url": "https://plugins.jetbrains.com/plugin/24568-camunda-starter",
     "icon": "./assets/plugin-icons/24568.svg",
     "version": "2023.3.1",
-    "downloads": 1288,
+    "downloads": 1294,
     "rating": 4.38
   }
 ]
