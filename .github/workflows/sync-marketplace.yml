@@ -76,7 +76,8 @@ jobs:
       - name: Validate plugin catalog data
         run: node scripts/validate-data.js
       - name: Generate SEO pages, sitemap and robots.txt
-        run: node scripts/generate-pages.js\n      - name: Commit updated metadata, history, pages and icons
+        run: node scripts/generate-pages.js
+      - name: Commit updated metadata, history, pages and icons
         run: |
           if git diff --quiet -- data/plugins.json data/history.json plugins/ sitemap.xml robots.txt assets/plugin-icons/; then
             echo "No Marketplace changes."
