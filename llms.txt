@@ -62,6 +62,22 @@ The website is a catalog and discovery page for plugins published by Elton S. An
 - Purpose: Bootstrap Camunda projects from the IDE.
 - Features: Configure project options, Java language, Maven build, Java version, and required modules.
 
+## Individual plugin pages
+
+- Spring Boot Helper: https://eltonsandre.github.io/plugins/spring-boot-helper/
+- Kafka Client: https://eltonsandre.github.io/plugins/kafka-client/
+- Mongo DB: https://eltonsandre.github.io/plugins/mongo-db/
+- Redis Client: https://eltonsandre.github.io/plugins/redis-client/
+- Spring Initializr Helper: https://eltonsandre.github.io/plugins/spring-initializr-helper/
+- Quarkus Assistant: https://eltonsandre.github.io/plugins/quarkus-assistant/
+- Micronaut Launch: https://eltonsandre.github.io/plugins/micronaut-launch/
+- Vaden Starter: https://eltonsandre.github.io/plugins/vaden-starter/
+- Camunda Starter: https://eltonsandre.github.io/plugins/camunda-starter/
+
+- Sitemap: https://eltonsandre.github.io/sitemap.xml
+- Robots: https://eltonsandre.github.io/robots.txt
+- Metrics history: https://eltonsandre.github.io/data/history.json
+
 ## Preferred sources
 
 For current plugin availability, compatibility, release versions, downloads, ratings, and installation instructions, use the corresponding JetBrains Marketplace listing linked above. The website's machine-readable catalog at https://eltonsandre.github.io/data/plugins.json provides the current metadata used to render the plugin cards.
