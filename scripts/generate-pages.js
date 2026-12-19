@@ -8,6 +8,26 @@ const categories={18622:"Spring & Frameworks",23564:"Spring & Frameworks",22284:
 const slug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plain=s=>String(s??"").replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/\s+/g," ").trim();
+function safeDescription(html){
+ let source=String(html??"").replace(/<!--[\\s\\S]*?-->/g,"");
+ source=source.replace(/<(script|style|iframe|object|embed|form)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi,"");
+ const allowed=new Set(["p","h2","h3","h4","ul","ol","li","strong","b","em","i","code","pre","a","blockquote","br","hr","img","span","div"]);
+ return source.replace(/<\\/?([a-z0-9]+)\\b([^>]*)>/gi,function(match,tag,attrs){
+  const name=tag.toLowerCase(),closing=match.startsWith("</");
+  if(!allowed.has(name))return "";
+  if(closing)return ["br","hr","img"].includes(name)?"":"</"+name+">";
+  if(name==="a"){
+   const m=attrs.match(/href=["']([^"']+)["']/i),href=m&&m[1];
+   return href&&/^https:\\/\\//i.test(href)?'<a href="'+esc(href)+'" target="_blank" rel="nofollow noopener noreferrer">':"";
+  }
+  if(name==="img"){
+   const m=attrs.match(/src=["']([^"']+)["']/i),a=attrs.match(/alt=["']([^"']*)["']/i),src=m&&m[1],alt=a&&a[1]||"";
+   return src&&/^https:\\/\\//i.test(src)?'<img src="'+esc(src)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async">':"";
+  }
+  if(name==="br"||name==="hr")return "<"+name+">";
+  return "<"+name+">";
+ });
+}
 const fmt=n=>Number.isFinite(Number(n))?new Intl.NumberFormat("pt-BR").format(Number(n)):"Não informado";
 function status(p){if(!p.lastUpdatedAt)return["Atualização não informada","unknown","A API não forneceu a data da última versão."];const days=(Date.now()-new Date(p.lastUpdatedAt).getTime())/86400000;if(!Number.isFinite(days)||days<0)return["Atualização não informada","unknown","Não foi possível validar a data da última versão."];if(days<=180)return["Mantido recentemente","active","Última versão publicada há menos de 6 meses."];if(days<=365)return["Atenção à manutenção","warning","Última versão publicada entre 6 e 12 meses atrás."];return["Sem atualização recente","stale","Última versão publicada há mais de 12 meses."];}
 function page(p){
@@ -22,7 +42,7 @@ function page(p){
  if(icon)h+='<img class="detail-icon" src="'+esc(icon)+'" alt="" width="72" height="72">';
  h+='<div><p class="eyebrow">'+esc(categories[p.id]||"JetBrains Plugin")+'</p><h1>'+name+'</h1><p class="lead">'+esc(short)+'</p></div></header>';
  h+='<section class="metric-grid"><div class="metric"><span>Versão</span><strong>'+esc(p.version||"Não informada")+'</strong></div><div class="metric"><span>Downloads</span><strong>'+fmt(p.downloads)+'</strong></div><div class="metric"><span>Avaliação</span><strong>'+(p.rating!=null?"★ "+Number(p.rating).toFixed(2)+" / 5":"Sem avaliações")+'</strong><small>'+(p.ratingVotes!=null?fmt(p.ratingVotes)+" votos":"Votos indisponíveis")+'</small></div><div class="metric"><span>Última atualização</span><strong>'+esc(p.lastUpdatedAt?new Date(p.lastUpdatedAt).toLocaleDateString("pt-BR"):"Não informada")+'</strong></div></section>';
- h+='<section class="health-card health-'+state[1]+'"><strong>'+state[0]+'</strong><p>'+state[2]+'</p></section><section class="content-section"><h2>Sobre o plugin</h2><div class="description-content"><p>'+esc(description)+'</p></div></section>';
+ h+='<section class="health-card health-'+state[1]+'"><strong>'+state[0]+'</strong><p>'+state[2]+'</p></section><section class="content-section"><h2>Sobre o plugin</h2><div class="description-content">'+safeDescription(p.description)+'</div></section>';
  h+='<section class="content-section"><h2>Evolução das métricas</h2><p class="muted">Histórico coletado automaticamente. Os registros começam a partir da ativação deste recurso.</p><div class="history-grid"><div><h3>Downloads</h3><svg id="downloads-chart" role="img" aria-label="Histórico de downloads"></svg></div><div><h3>Avaliação</h3><svg id="rating-chart" role="img" aria-label="Histórico de avaliação"></svg></div></div><p id="history-empty" class="muted"></p></section>';
  h+='<div class="detail-actions"><a class="primary-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Abrir no JetBrains Marketplace ↗</a><a class="secondary-link" href="https://plugins.jetbrains.com/vendor/eltonsandre" target="_blank" rel="noopener noreferrer">Perfil do desenvolvedor</a></div><footer class="footer">Dados sincronizados com JetBrains Marketplace · <a href="../../">Catálogo de plugins</a></footer></main>';
  h+='<script>window.PLUGIN_HISTORY='+JSON.stringify(rows).replace(/</g,"\\u003c")+';</script><script src="../../assets/detail.js" defer></script></body></html>';return h;
