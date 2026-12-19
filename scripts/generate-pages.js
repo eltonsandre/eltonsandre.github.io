@@ -9,20 +9,20 @@ const slug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().re
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plain=s=>String(s??"").replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/\s+/g," ").trim();
 function safeDescription(html){
- let source=String(html??"").replace(/<!--[\\s\\S]*?-->/g,"");
- source=source.replace(/<(script|style|iframe|object|embed|form)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi,"");
+ let source=String(html??"").replace(/<!--[\s\S]*?-->/g,"");
+ source=source.replace(/<(script|style|iframe|object|embed|form)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,"");
  const allowed=new Set(["p","h2","h3","h4","ul","ol","li","strong","b","em","i","code","pre","a","blockquote","br","hr","img","span","div"]);
- return source.replace(/<\\/?([a-z0-9]+)\\b([^>]*)>/gi,function(match,tag,attrs){
+ return source.replace(/<\/?([a-z0-9]+)\b([^>]*)>/gi,function(match,tag,attrs){
   const name=tag.toLowerCase(),closing=match.startsWith("</");
   if(!allowed.has(name))return "";
   if(closing)return ["br","hr","img"].includes(name)?"":"</"+name+">";
   if(name==="a"){
    const m=attrs.match(/href=["']([^"']+)["']/i),href=m&&m[1];
-   return href&&/^https:\\/\\//i.test(href)?'<a href="'+esc(href)+'" target="_blank" rel="nofollow noopener noreferrer">':"";
+   return href&&/^https:\/\//i.test(href)?'<a href="'+esc(href)+'" target="_blank" rel="nofollow noopener noreferrer">':"";
   }
   if(name==="img"){
    const m=attrs.match(/src=["']([^"']+)["']/i),a=attrs.match(/alt=["']([^"']*)["']/i),src=m&&m[1],alt=a&&a[1]||"";
-   return src&&/^https:\\/\\//i.test(src)?'<img src="'+esc(src)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async">':"";
+   return src&&/^https:\/\//i.test(src)?'<img src="'+esc(src)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async">':"";
   }
   if(name==="br"||name==="hr")return "<"+name+">";
   return "<"+name+">";
