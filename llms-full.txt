@@ -370,3 +370,19 @@ The website JavaScript first renders a local fallback catalog and then attempts 
 ## License, support, and contribution information
 
 This catalog does not define licensing, support commitments, commercial terms, or contribution policies for individual plugins. Check each plugin's JetBrains Marketplace page and linked source repository for the applicable information.
+
+## Individual plugin pages
+
+- Spring Boot Helper: https://eltonsandre.github.io/plugins/spring-boot-helper/
+- Kafka Client: https://eltonsandre.github.io/plugins/kafka-client/
+- Mongo DB: https://eltonsandre.github.io/plugins/mongo-db/
+- Redis Client: https://eltonsandre.github.io/plugins/redis-client/
+- Spring Initializr Helper: https://eltonsandre.github.io/plugins/spring-initializr-helper/
+- Quarkus Assistant: https://eltonsandre.github.io/plugins/quarkus-assistant/
+- Micronaut Launch: https://eltonsandre.github.io/plugins/micronaut-launch/
+- Vaden Starter: https://eltonsandre.github.io/plugins/vaden-starter/
+- Camunda Starter: https://eltonsandre.github.io/plugins/camunda-starter/
+
+- Sitemap: https://eltonsandre.github.io/sitemap.xml
+- Robots: https://eltonsandre.github.io/robots.txt
+- Metrics history: https://eltonsandre.github.io/data/history.json
