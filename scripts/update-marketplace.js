@@ -1,85 +1,17 @@
 import fs from "node:fs/promises";
-
-const DATA_FILE = new URL("../data/plugins.json", import.meta.url);
-const BASE = "https://plugins.jetbrains.com/api";
-
-async function getJson(path) {
-  const response = await fetch(`${BASE}${path}`, {
-    headers: { accept: "application/json", "user-agent": "eltonsandre.github.io marketplace sync" },
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status} for ${path}`);
-  return response.json();
-}
-
-function nonEmpty(value) {
-  return typeof value === "string" ? value.trim().length > 0 : value !== null && value !== undefined;
-}
-
-function iconUrl(value, id) {
-  if (typeof value !== "string" || !value.trim()) return `https://plugins.jetbrains.com/api/icon?pluginId=${id}`;
-  if (value.startsWith("//")) return `https:${value}`;
-  if (value.startsWith("/")) return `https://plugins.jetbrains.com${value}`;
-  return value;
-}
-
-async function syncPlugin(plugin) {
-  const { lastSyncedAt: _ignoredTimestamp, ...stablePlugin } = plugin;
-  const updated = { ...stablePlugin };
-
-  try {
-    const details = await getJson(`/plugins/${plugin.id}`);
-    for (const field of ["name", "description", "downloads"]) {
-      if (nonEmpty(details[field])) updated[field] = details[field];
-    }
-    if (nonEmpty(details.icon)) updated.icon = iconUrl(details.icon, plugin.id);
-    else updated.icon = iconUrl(plugin.icon, plugin.id);
-  } catch (error) {
-    console.warn(`[plugin ${plugin.id}] metadata unavailable; retaining fallback:`, error.message);
-  }
-
-  try {
-    const updates = await getJson(`/plugins/${plugin.id}/updates?size=1&page=0`);
-    const latest = Array.isArray(updates) ? updates[0] : updates?.content?.[0] ?? updates?.updates?.[0] ?? updates?.[0];
-    if (latest && nonEmpty(latest.version)) updated.version = latest.version;
-  } catch (error) {
-    console.warn(`[plugin ${plugin.id}] version unavailable; retaining fallback:`, error.message);
-  }
-
-  // Never preserve a stale rating when the Marketplace rating endpoint fails
-  // or the plugin has no votes.
-  delete updated.rating;
-  try {
-    const rating = await getJson(`/plugins/${plugin.id}/rating`);
-    const votes = rating?.votes;
-    const meanVote = Number(rating?.meanRating ?? rating?.meanVote);
-    if (votes && typeof votes === "object" && Number.isFinite(meanVote)) {
-      let voteCount = 0;
-      let voteSum = 0;
-      for (const [stars, countValue] of Object.entries(votes)) {
-        const starValue = Number(stars);
-        const count = Number(countValue);
-        if (Number.isInteger(starValue) && starValue >= 1 && starValue <= 5 && Number.isFinite(count) && count > 0) {
-          voteCount += count;
-          voteSum += starValue * count;
-        }
-      }
-
-      if (voteCount > 0) {
-        // JetBrains Marketplace Bayesian rating:
-        // (sum of user ratings + 2 * global mean vote) / (vote count + 2).
-        updated.rating = Number(((voteSum + 2 * meanVote) / (voteCount + 2)).toFixed(2));
-      }
-    }
-  } catch (error) {
-    console.warn(`[plugin ${plugin.id}] rating unavailable; omitting rating:`, error.message);
-  }
-
-  return updated;
-}
-
-const plugins = JSON.parse(await fs.readFile(DATA_FILE, "utf8"));
-const synced = [];
-for (const plugin of plugins) synced.push(await syncPlugin(plugin));
-await fs.writeFile(DATA_FILE, JSON.stringify(synced, null, 2) + "\n");
-console.log(`Marketplace sync finished: ${synced.length} plugins processed.`);
+const DATA_FILE=new URL("../data/plugins.json",import.meta.url),HISTORY_FILE=new URL("../data/history.json",import.meta.url),BASE="https://plugins.jetbrains.com/api";
+async function getJson(path){const r=await fetch(BASE+path,{headers:{accept:"application/json","user-agent":"eltonsandre.github.io marketplace sync"},signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error("HTTP "+r.status+" for "+path);return r.json();}
+function nonEmpty(v){return typeof v==="string"?v.trim().length>0:v!==null&&v!==undefined;}
+function iconUrl(v,id){if(typeof v!=="string"||!v.trim())return "https://plugins.jetbrains.com/api/icon?pluginId="+id;if(v.startsWith("//"))return "https:"+v;if(v.startsWith("/"))return "https://plugins.jetbrains.com"+v;return v;}
+function updateDate(u){if(!u||typeof u!=="object")return null;for(const k of ["updateDate","updatedAt","date","creationDate","dateTime","since"]){if(!u[k])continue;const d=new Date(u[k]);if(!Number.isNaN(d.getTime()))return d.toISOString();}return null;}
+async function syncPlugin(p){const updated={...p};delete updated.lastSyncedAt;
+ try{const d=await getJson("/plugins/"+p.id);for(const f of ["name","description","downloads"])if(nonEmpty(d[f]))updated[f]=d[f];updated.icon=nonEmpty(d.icon)?iconUrl(d.icon,p.id):iconUrl(p.icon,p.id);}catch(e){console.warn("[plugin "+p.id+"] metadata unavailable:",e.message);}
+ try{const u=await getJson("/plugins/"+p.id+"/updates?size=1&page=0"),latest=Array.isArray(u)?u[0]:u?.content?.[0]??u?.updates?.[0]??u?.[0];if(latest&&nonEmpty(latest.version))updated.version=latest.version;const dt=updateDate(latest);if(dt)updated.lastUpdatedAt=dt;}catch(e){console.warn("[plugin "+p.id+"] version unavailable:",e.message);}
+ delete updated.rating;delete updated.ratingVotes;
+ try{const r=await getJson("/plugins/"+p.id+"/rating"),votes=r?.votes,mean=Number(r?.meanRating??r?.meanVote);if(votes&&typeof votes==="object"&&Number.isFinite(mean)){let n=0,sum=0;for(const [s,c0] of Object.entries(votes)){const star=Number(s),c=Number(c0);if(Number.isInteger(star)&&star>=1&&star<=5&&Number.isFinite(c)&&c>0){n+=c;sum+=star*c;}}if(n>0){updated.rating=Number(((sum+2*mean)/(n+2)).toFixed(2));updated.ratingVotes=n;}}}catch(e){console.warn("[plugin "+p.id+"] rating unavailable:",e.message);}
+ updated.lastSyncedAt=new Date().toISOString();return updated;}
+function snapshot(ps,date){const values={};for(const p of ps)values[String(p.id)]={name:p.name,downloads:Number.isFinite(Number(p.downloads))?Number(p.downloads):null,rating:Number.isFinite(Number(p.rating))?Number(p.rating):null,ratingVotes:Number.isFinite(Number(p.ratingVotes))?Number(p.ratingVotes):null,version:p.version??null};return{date,plugins:values};}
+const plugins=JSON.parse(await fs.readFile(DATA_FILE,"utf8")),synced=[];for(const p of plugins)synced.push(await syncPlugin(p));await fs.writeFile(DATA_FILE,JSON.stringify(synced,null,2)+"\n");
+let history={snapshots:[]};try{history=JSON.parse(await fs.readFile(HISTORY_FILE,"utf8"));}catch(e){if(e.code!=="ENOENT")throw e;}if(!Array.isArray(history.snapshots))history.snapshots=[];
+const today=new Date().toISOString().slice(0,10),snap=snapshot(synced,today),i=history.snapshots.findIndex(s=>s.date===today);if(i>=0)history.snapshots[i]=snap;else history.snapshots.push(snap);history.snapshots.sort((a,b)=>a.date.localeCompare(b.date));history.snapshots=history.snapshots.slice(-365);await fs.writeFile(HISTORY_FILE,JSON.stringify(history,null,2)+"\n");
+console.log("Marketplace sync finished: "+synced.length+" plugins; "+history.snapshots.length+" history snapshots.");
