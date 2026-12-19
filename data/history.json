@@ -5,63 +5,63 @@
       "plugins": {
         "18622": {
           "name": "Spring Boot Helper",
-          "downloads": 993144,
+          "downloads": 993225,
           "rating": 4.95,
           "ratingVotes": 53,
           "version": "2023.3.6"
         },
         "19027": {
           "name": "Quarkus Assistant",
-          "downloads": 10112,
+          "downloads": 10118,
           "rating": 4.84,
           "ratingVotes": 10,
           "version": "2023.3.0"
         },
         "19360": {
           "name": "Redis Client",
-          "downloads": 19212,
+          "downloads": 19218,
           "rating": 4.77,
           "ratingVotes": 23,
           "version": "2023.3.0"
         },
         "22284": {
           "name": "Kafka Client",
-          "downloads": 21584,
+          "downloads": 21598,
           "rating": 4.6,
           "ratingVotes": 15,
           "version": "2025.2.2"
         },
         "23564": {
           "name": "Spring Initializr Helper",
-          "downloads": 103061,
+          "downloads": 103077,
           "rating": 4.63,
           "ratingVotes": 3,
           "version": "2023.3.3"
         },
         "23687": {
           "name": "Micronaut Launch",
-          "downloads": 1525,
+          "downloads": 1529,
           "rating": 4.53,
           "ratingVotes": 2,
           "version": "2023.3.0"
         },
         "23999": {
           "name": "Mongo DB",
-          "downloads": 13135,
+          "downloads": 13142,
           "rating": 4.63,
           "ratingVotes": 14,
           "version": "2024.3.2"
         },
         "24568": {
           "name": "Camunda Starter",
-          "downloads": 1294,
+          "downloads": 1298,
           "rating": 4.38,
           "ratingVotes": 1,
           "version": "2023.3.1"
         },
         "26970": {
           "name": "Vaden Starter",
-          "downloads": 562,
+          "downloads": 567,
           "rating": 4.38,
           "ratingVotes": 1,
           "version": "2023.3.1"
