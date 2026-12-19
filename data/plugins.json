@@ -7,7 +7,8 @@
     "icon": "./assets/plugin-icons/18622.svg",
     "version": "2023.3.6",
     "downloads": 993144,
-    "rating": 4.95
+    "rating": 4.95,
+    "ratingVotes": 53
   },
   {
     "id": 22284,
@@ -17,7 +18,8 @@
     "icon": "./assets/plugin-icons/22284.svg",
     "version": "2025.2.2",
     "downloads": 21584,
-    "rating": 4.6
+    "rating": 4.6,
+    "ratingVotes": 15
   },
   {
     "id": 23999,
@@ -27,7 +29,8 @@
     "icon": "./assets/plugin-icons/23999.svg",
     "version": "2024.3.2",
     "downloads": 13135,
-    "rating": 4.63
+    "rating": 4.63,
+    "ratingVotes": 14
   },
   {
     "id": 19360,
@@ -37,7 +40,8 @@
     "icon": "./assets/plugin-icons/19360.svg",
     "version": "2023.3.0",
     "downloads": 19212,
-    "rating": 4.77
+    "rating": 4.77,
+    "ratingVotes": 23
   },
   {
     "id": 23564,
@@ -47,7 +51,8 @@
     "icon": "./assets/plugin-icons/23564.svg",
     "version": "2023.3.3",
     "downloads": 103061,
-    "rating": 4.63
+    "rating": 4.63,
+    "ratingVotes": 3
   },
   {
     "id": 19027,
@@ -57,7 +62,8 @@
     "icon": "./assets/plugin-icons/19027.svg",
     "version": "2023.3.0",
     "downloads": 10112,
-    "rating": 4.84
+    "rating": 4.84,
+    "ratingVotes": 10
   },
   {
     "id": 23687,
@@ -67,7 +73,8 @@
     "icon": "./assets/plugin-icons/23687.svg",
     "version": "2023.3.0",
     "downloads": 1525,
-    "rating": 4.53
+    "rating": 4.53,
+    "ratingVotes": 2
   },
   {
     "id": 26970,
@@ -77,7 +84,8 @@
     "icon": "./assets/plugin-icons/26970.svg",
     "version": "2023.3.1",
     "downloads": 562,
-    "rating": 4.38
+    "rating": 4.38,
+    "ratingVotes": 1
   },
   {
     "id": 24568,
@@ -87,6 +95,7 @@
     "icon": "./assets/plugin-icons/24568.svg",
     "version": "2023.3.1",
     "downloads": 1294,
-    "rating": 4.38
+    "rating": 4.38,
+    "ratingVotes": 1
   }
 ]
