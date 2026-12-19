@@ -6,7 +6,7 @@ function iconUrl(v,id){if(typeof v!=="string"||!v.trim())return "https://plugins
 function parseDate(value){
  if(value===null||value===undefined||value==="")return null;
  let date;
- if(typeof value==="number"||(typeof value==="string"&&/^\\d{10,13}$/.test(value))){const n=Number(value);date=new Date(n<1000000000000?n*1000:n);}
+ if(typeof value==="number"||(typeof value==="string"&&/^\d{10,13}$/.test(value))){const n=Number(value);date=new Date(n<1000000000000?n*1000:n);}
  else date=new Date(value);
  return Number.isNaN(date.getTime())||date.getUTCFullYear()<2000||date.getUTCFullYear()>2100?null:date.toISOString();
 }
