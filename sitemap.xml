@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://eltonsandre.github.io/</loc></url>
+  <url><loc>https://eltonsandre.github.io/plugins/spring-boot-helper/</loc></url>
+  <url><loc>https://eltonsandre.github.io/plugins/kafka-client/</loc></url>
+  <url><loc>https://eltonsandre.github.io/plugins/mongo-db/</loc></url>
+  <url><loc>https://eltonsandre.github.io/plugins/redis-client/</loc></url>
+  <url><loc>https://eltonsandre.github.io/plugins/spring-initializr-helper/</loc></url>
+  <url><loc>https://eltonsandre.github.io/plugins/quarkus-assistant/</loc></url>
+  <url><loc>https://eltonsandre.github.io/plugins/micronaut-launch/</loc></url>
+  <url><loc>https://eltonsandre.github.io/plugins/vaden-starter/</loc></url>
+  <url><loc>https://eltonsandre.github.io/plugins/camunda-starter/</loc></url>
+</urlset>

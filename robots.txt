@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eltonsandre.github.io/sitemap.xml
