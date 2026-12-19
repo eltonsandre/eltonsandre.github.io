@@ -73,7 +73,10 @@ jobs:
               raise SystemExit("Validação dos ícones falhou:\\n" + "\\n".join(errors))
           print(f"Ícones locais validados: {len(plugins)}/{len(plugins)}")
           PY
-      - name: Validate plugin catalog data\n        run: node scripts/validate-data.js\n      - name: Generate SEO pages, sitemap and robots.txt\n        run: node scripts/generate-pages.js\n      - name: Commit updated metadata, history, pages and icons
+      - name: Validate plugin catalog data
+        run: node scripts/validate-data.js
+      - name: Generate SEO pages, sitemap and robots.txt
+        run: node scripts/generate-pages.js\n      - name: Commit updated metadata, history, pages and icons
         run: |
           if git diff --quiet -- data/plugins.json data/history.json plugins/ sitemap.xml robots.txt assets/plugin-icons/; then
             echo "No Marketplace changes."
