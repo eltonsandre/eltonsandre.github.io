@@ -6,7 +6,7 @@
     "url": "https://plugins.jetbrains.com/plugin/18622",
     "icon": "./assets/plugin-icons/18622.svg",
     "version": "2023.3.6",
-    "downloads": 993600,
+    "downloads": 993668,
     "lastUpdatedAt": "2026-07-11T05:09:37.000Z",
     "rating": 4.95,
     "ratingVotes": 53
@@ -18,7 +18,7 @@
     "url": "https://plugins.jetbrains.com/plugin/22284",
     "icon": "./assets/plugin-icons/22284.svg",
     "version": "2025.2.2",
-    "downloads": 21652,
+    "downloads": 21661,
     "lastUpdatedAt": "2025-10-02T00:01:39.000Z",
     "rating": 4.6,
     "ratingVotes": 15
@@ -30,7 +30,7 @@
     "url": "https://plugins.jetbrains.com/plugin/23999",
     "icon": "./assets/plugin-icons/23999.svg",
     "version": "2024.3.2",
-    "downloads": 13176,
+    "downloads": 13184,
     "lastUpdatedAt": "2025-08-24T08:24:58.000Z",
     "rating": 4.63,
     "ratingVotes": 14
@@ -42,7 +42,7 @@
     "url": "https://plugins.jetbrains.com/plugin/19360",
     "icon": "./assets/plugin-icons/19360.svg",
     "version": "2023.3.0",
-    "downloads": 19256,
+    "downloads": 19261,
     "lastUpdatedAt": "2025-08-24T06:20:07.000Z",
     "rating": 4.77,
     "ratingVotes": 23
@@ -54,7 +54,7 @@
     "url": "https://plugins.jetbrains.com/plugin/23564",
     "icon": "./assets/plugin-icons/23564.svg",
     "version": "2023.3.3",
-    "downloads": 103159,
+    "downloads": 103171,
     "lastUpdatedAt": "2024-09-24T00:58:03.000Z",
     "rating": 4.63,
     "ratingVotes": 3
@@ -66,7 +66,7 @@
     "url": "https://plugins.jetbrains.com/plugin/19027",
     "icon": "./assets/plugin-icons/19027.svg",
     "version": "2023.3.0",
-    "downloads": 10152,
+    "downloads": 10158,
     "lastUpdatedAt": "2024-01-30T06:52:44.000Z",
     "rating": 4.84,
     "ratingVotes": 10
@@ -78,7 +78,7 @@
     "url": "https://plugins.jetbrains.com/plugin/23687",
     "icon": "./assets/plugin-icons/23687.svg",
     "version": "2023.3.0",
-    "downloads": 1557,
+    "downloads": 1562,
     "lastUpdatedAt": "2024-01-31T21:35:43.000Z",
     "rating": 4.53,
     "ratingVotes": 2
@@ -90,7 +90,7 @@
     "url": "https://plugins.jetbrains.com/plugin/26970-vaden-starter",
     "icon": "./assets/plugin-icons/26970.svg",
     "version": "2023.3.1",
-    "downloads": 599,
+    "downloads": 603,
     "lastUpdatedAt": "2025-04-23T23:04:16.000Z",
     "rating": 4.38,
     "ratingVotes": 1
@@ -102,7 +102,7 @@
     "url": "https://plugins.jetbrains.com/plugin/24568-camunda-starter",
     "icon": "./assets/plugin-icons/24568.svg",
     "version": "2023.3.1",
-    "downloads": 1327,
+    "downloads": 1332,
     "lastUpdatedAt": "2024-06-04T19:02:41.000Z",
     "rating": 4.38,
     "ratingVotes": 1
