@@ -549,28 +549,28 @@
       "plugins": {
         "18622": {
           "name": "Spring Boot Helper",
-          "downloads": 993709,
+          "downloads": 993748,
           "rating": 4.95,
           "ratingVotes": 53,
           "version": "2023.3.6"
         },
         "19027": {
           "name": "Quarkus Assistant",
-          "downloads": 10163,
+          "downloads": 10167,
           "rating": 4.84,
           "ratingVotes": 10,
           "version": "2023.3.0"
         },
         "19360": {
           "name": "Redis Client",
-          "downloads": 19267,
+          "downloads": 19272,
           "rating": 4.77,
           "ratingVotes": 23,
           "version": "2023.3.0"
         },
         "22284": {
           "name": "Kafka Client",
-          "downloads": 21666,
+          "downloads": 21673,
           "rating": 4.6,
           "ratingVotes": 15,
           "version": "2025.2.2"
@@ -591,7 +591,7 @@
         },
         "23999": {
           "name": "Mongo DB",
-          "downloads": 13189,
+          "downloads": 13193,
           "rating": 4.63,
           "ratingVotes": 14,
           "version": "2024.3.2"
