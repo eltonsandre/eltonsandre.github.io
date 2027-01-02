@@ -964,7 +964,7 @@
         },
         "19027": {
           "name": "Quarkus Assistant",
-          "downloads": 10203,
+          "downloads": 10206,
           "rating": 4.84,
           "ratingVotes": 10,
           "version": "2023.3.0"
@@ -985,14 +985,14 @@
         },
         "23564": {
           "name": "Spring Initializr Helper",
-          "downloads": 103262,
+          "downloads": 103273,
           "rating": 4.63,
           "ratingVotes": 3,
           "version": "2023.3.3"
         },
         "23687": {
           "name": "Micronaut Launch",
-          "downloads": 1588,
+          "downloads": 1592,
           "rating": 4.53,
           "ratingVotes": 2,
           "version": "2023.3.0"
@@ -1006,14 +1006,14 @@
         },
         "24568": {
           "name": "Camunda Starter",
-          "downloads": 1359,
+          "downloads": 1363,
           "rating": 4.38,
           "ratingVotes": 1,
           "version": "2023.3.1"
         },
         "26970": {
           "name": "Vaden Starter",
-          "downloads": 627,
+          "downloads": 631,
           "rating": 4.38,
           "ratingVotes": 1,
           "version": "2023.3.1"
